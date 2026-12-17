@@ -1,0 +1,41 @@
+{
+  "schema": "agentlink-p37-p38-v1",
+  "created_at": "2026-12-17T06:21:12.782069+00:00",
+  "lock": {
+    "busy_rejected": true,
+    "non_owner_release_rejected": true,
+    "expired_takeover": true,
+    "old_owner_cannot_delete_new": true,
+    "pass": true
+  },
+  "concurrent_drain": {
+    "skip_reason": "lock busy",
+    "skipped_metric": 1,
+    "delivered": 1,
+    "pass": true
+  },
+  "fail_open": {
+    "send": true,
+    "calls": 1,
+    "degraded_alerts": 1,
+    "failures": {
+      "claim": 1
+    },
+    "pass": true
+  },
+  "fail_closed_recovery": {
+    "initial_send": false,
+    "deferred": 1,
+    "replayed": 1,
+    "calls": 1,
+    "pass": true
+  },
+  "overlimit_cleanup": {
+    "removed": 1,
+    "remaining": [
+      "new"
+    ],
+    "pass": true
+  },
+  "pass": true
+}

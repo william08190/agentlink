@@ -1,0 +1,9 @@
+{
+  "agent_id": "agentlink://local/bob",
+  "kid": "al-key-9c28ca00aafe5011",
+  "created_at": "2026-12-17T06:14:26.030374Z",
+  "x25519_private": "cKpwkZDO8R9aJ3H4D4qybqGM/MO5xUDgyLcmC8J0cmw=",
+  "x25519_public": "3VNwwPfna9c9cYU2HmG3w3JXn7kbNfCd7GR4ZTgJ2mQ=",
+  "ed25519_private": "tRHM91m1gca7PmeUCjTnLbVIwCuFmGNfkJTKZQzNUOA=",
+  "ed25519_public": "0TUWQvy9f4jT7oCwikDNwtthJaKo09Xz1jwkeISGn4E="
+}

@@ -1,0 +1,9 @@
+{
+  "agent_id": "agentlink://local/alice",
+  "kid": "al-key-92641474264de76f",
+  "created_at": "2026-12-17T03:14:09.360091Z",
+  "x25519_private": "yLNJbR9ikK7bqaBqUPeOgfSGFLwCXb/IFDG8UXYzE2w=",
+  "x25519_public": "G+Lpg5BG2pnzFyBKcf9fXZMIlNSU+kp+g2GzhWAnZxs=",
+  "ed25519_private": "a9Bci9LxS/UjDuBJt3AUc6CjtUCTZNieRtnr9kkptOM=",
+  "ed25519_public": "cmOVH3zTzHknM+PaXssRUqpibfPvcJ1PXw5TICSpE10="
+}

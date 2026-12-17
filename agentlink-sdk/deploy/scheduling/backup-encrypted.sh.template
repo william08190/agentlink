@@ -1,0 +1,29 @@
+#!/bin/sh
+# Encrypted backup template. Copy to /opt/agentlink/bin/backup-encrypted.sh,
+# chmod 700, and adjust paths. It never deletes old backups automatically.
+set -eu
+
+AGENTLINK_ROOT=${AGENTLINK_ROOT:-/opt/agentlink}
+DB="$AGENTLINK_ROOT/state/gateway.db"
+OUT_DIR="$AGENTLINK_ROOT/backups"
+PASSFILE="$AGENTLINK_ROOT/secrets/backup.pass"
+STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+ARCHIVE="$OUT_DIR/agentlink-$STAMP.tar.gz"
+ENCRYPTED="$ARCHIVE.gpg"
+
+mkdir -p "$OUT_DIR"
+umask 077
+
+python3 "$AGENTLINK_ROOT/tools/backup_restore.py" backup \
+  --db "$DB" --out "$ARCHIVE" \
+  --extra users.json="$AGENTLINK_ROOT/state/console/users.json" \
+  --extra audit.jsonl="$AGENTLINK_ROOT/state/console/audit.jsonl"
+
+gpg --batch --yes --pinentry-mode loopback \
+  --passphrase-file "$PASSFILE" \
+  --symmetric --cipher-algo AES256 --output "$ENCRYPTED" "$ARCHIVE"
+
+python3 "$AGENTLINK_ROOT/tools/backup_restore.py" verify --archive "$ARCHIVE"
+echo "encrypted backup: $ENCRYPTED"
+# Keep the plaintext archive only for the verification step; remove it explicitly
+# if your policy requires encrypted-at-rest only (manual step, not automated here).

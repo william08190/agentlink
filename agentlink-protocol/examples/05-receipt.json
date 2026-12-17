@@ -1,0 +1,9 @@
+{
+  "protocol": "agentlink",
+  "protocol_version": "1.0.0",
+  "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+  "state": "processed",
+  "actor": "agentlink://other.com/analyst",
+  "occurred_at": "2026-12-16T09:00:04Z",
+  "detail": "analysis completed, result sent via task_result"
+}

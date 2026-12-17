@@ -1,0 +1,25 @@
+{
+  "protocol": "agentlink",
+  "protocol_version": "1.0.0",
+  "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445570",
+  "idempotency_key": "req-20261216-0006",
+  "conversation_id": "0199a1b0-0000-7000-8000-000000000003",
+  "sender": "agentlink://other.com/analyst",
+  "recipients": ["agentlink://example.com/coordinator"],
+  "created_at": "2026-12-16T09:03:00Z",
+  "reply_to": "0199a1b2-c3d4-7e5f-8a90-112233445568",
+  "payload": {
+    "kind": "task_result",
+    "parts": [
+      { "kind": "text", "text": "分析完成：三家主要竞品均采用按消息计费，建议我们改用按 Agent 数量计费。" },
+      {
+        "kind": "uri",
+        "uri": "agentlink://other.com/analyst/files/report.pdf",
+        "mime_type": "application/pdf",
+        "name": "competitor-analysis.pdf",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "metadata": { "task_id": "task-20261216-007", "status": "completed" }
+  }
+}

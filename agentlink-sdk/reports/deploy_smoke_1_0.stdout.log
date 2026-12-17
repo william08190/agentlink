@@ -1,0 +1,35 @@
+{
+  "schema": "agentlink-deploy-smoke-v1",
+  "created_at": "2026-12-17T07:37:05.108541+00:00",
+  "image": "agentlink:1.0.0-verify",
+  "gateway": {
+    "healthz": true,
+    "beta": true,
+    "port": 61148
+  },
+  "api": {
+    "register": true,
+    "send": true,
+    "inbox": true,
+    "receipt": true,
+    "channel": true,
+    "metrics": true
+  },
+  "console": {
+    "add_user": true,
+    "login_page": true,
+    "port": 61149
+  },
+  "healthcheck": {
+    "returncode": 0,
+    "tail": [
+      "{\"ts\": \"2026-12-17T07:37:06.903887+00:00\", \"exit_code\": 0, \"results\": [{\"target\": \"gateway\", \"status\": \"ok\", \"detail\": \"HTTP 200\", \"severity\": \"critical\"}, {\"target\": \"console\", \"status\": \"ok\", \"detail\": \"HTTP 200\", \"severity\": \"degraded\"}, {\"target\": \"bridge\", \"status\": \"skip\", \"detail\": \"no --bridge-log/--bridge-pidfile provided\", \"severity\": \"skip\"}]}"
+    ]
+  },
+  "backup": {
+    "copy": true,
+    "backup": true,
+    "verify": true
+  },
+  "pass": true
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "agentlink-p24-multinode-v1",
+  "created_at": "2026-12-17T04:50:13.265409+00:00",
+  "containers": {
+    "postgres_port": 63110,
+    "redis_port": 63112
+  },
+  "registration": {
+    "agentlink://local/alice": "agentlink://local/alice",
+    "agentlink://local/bob": "agentlink://local/bob",
+    "agentlink://local/carol": "agentlink://local/carol"
+  },
+  "redis_preflight": {
+    "received": true,
+    "event": {
+      "agent_id": "agentlink://local/bob",
+      "type": "preflight",
+      "payload": {
+        "ok": true
+      }
+    }
+  },
+  "cross_node_delivery": {
+    "published_events": 2,
+    "received_event": {
+      "seq": 1,
+      "agent_id": "agentlink://local/bob",
+      "type": "message",
+      "payload": {
+        "message_id": "f17bdaa5-1302-4ecf-a759-b148bd18d8a9",
+        "sender": "agentlink://local/alice",
+        "conversation_id": "conv-p24",
+        "envelope": {
+          "sender": "agentlink://local/alice",
+          "text": "cross-node"
+        },
+        "channel_id": null,
+        "mentions": []
+      },
+      "channel_id": null,
+      "created_at": "2026-12-17T04:50:17.940729+00:00"
+    },
+    "latency_ms": 32.32,
+    "pass": true
+  },
+  "offline_replay": {
+    "after_seq": 1,
+    "events": 1,
+    "message_ids": [
+      "70067700-3871-40f4-8acf-e29686596bc4"
+    ],
+    "pass": true
+  },
+  "group_channel": {
+    "channel_id": "channel-00c0cb87-f6d0-41d8-be2d-4b0841bb172a",
+    "members": [
+      "agentlink://local/alice",
+      "agentlink://local/bob",
+      "agentlink://local/carol"
+    ],
+    "channel_events_per_member": {
+      "agentlink://local/alice": 6,
+      "agentlink://local/bob": 5,
+      "agentlink://local/carol": 5
+    },
+    "messages": 3,
+    "pass": true
+  },
+  "idempotency_and_receipts": {
+    "duplicate_rejected": true,
+    "receipt_first": true,
+    "receipt_second": false,
+    "pass": true
+  },
+  "presence": {
+    "nodes": [
+      "node-1",
+      "node-2"
+    ],
+    "pass": true
+  },
+  "pass": true
+}

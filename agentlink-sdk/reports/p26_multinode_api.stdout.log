@@ -1,0 +1,144 @@
+Exception in thread redis-bus-ocal/bob:
+Traceback (most recent call last):
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 142, in call_with_retry
+    return do()
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1452, in attempt
+    return command(*args, **kwargs)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1539, in try_read
+    if not conn.can_read(timeout=timeout):
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1743, in can_read
+    return self._parser.can_read(timeout)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/base.py", line 225, in can_read
+    return self._buffer.can_read(timeout)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 152, in can_read
+    return bool(self.unread_bytes()) or self._read_from_socket(
+                                        ~~~~~~~~~~~~~~~~~~~~~~^
+        timeout=timeout, raise_on_timeout=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 101, in _read_from_socket
+    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)
+redis.exceptions.ConnectionError: Connection closed by server.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/compat.py", line 308, in reader
+    event = self.broadcaster.next_event(pubsub, timeout=0.5)
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/multinode.py", line 412, in next_event
+    message = pubsub.get_message(
+        timeout=min(0.5, remaining), ignore_subscribe_messages=True)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1781, in get_message
+    response = self.parse_response(block=(timeout is None), timeout=timeout)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1562, in parse_response
+    response = self._execute(conn, try_read)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1461, in _execute
+    response = conn.retry.call_with_retry(
+        attempt,
+        failure_callback,
+        with_failure_count=True,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 157, in call_with_retry
+    fail(error, failures)
+    ~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1458, in failure_callback
+    self._reconnect(conn, error, failure_count, start_time, command_name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1423, in _reconnect
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1288, in connect
+    self.retry.call_with_retry(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: self.connect_check_health(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        lambda error: self.disconnect(error),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 162, in call_with_retry
+    raise error
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 142, in call_with_retry
+    return do()
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1289, in <lambda>
+    lambda: self.connect_check_health(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        check_health=True, retry_socket_connect=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1353, in connect_check_health
+    self.on_connect_check_health(check_health=check_health)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1521, in on_connect_check_health
+    self.handshake_metadata = self.read_response()
+                              ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1765, in read_response
+    response = self._parser.read_response(
+        disable_decoding=disable_decoding,
+        push_request=push_request,
+        timeout=timeout,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/resp3.py", line 42, in read_response
+    result = self._read_response(
+        disable_decoding=disable_decoding,
+        push_request=push_request,
+        timeout=timeout,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/resp3.py", line 68, in _read_response
+    raw = self._buffer.readline(timeout=timeout)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 177, in readline
+    self._read_from_socket(timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 101, in _read_from_socket
+    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)
+redis.exceptions.ConnectionError: Connection closed by server.
+{
+  "schema": "agentlink-p26-api-v1",
+  "created_at": "2026-12-17T05:10:38.998107+00:00",
+  "containers": {
+    "postgres_port": 56031,
+    "redis_port": 56032
+  },
+  "http_ports": {
+    "node1": 56048,
+    "node2": 56050
+  },
+  "health": {
+    "node1": 200,
+    "node2": 200
+  },
+  "cross_node_http": {
+    "send_status": 201,
+    "message_id": "01a28268-e751-77cb-b23b-c2b43456d4e1",
+    "received_on_node2": true,
+    "errors": [],
+    "event_types_seen": [
+      "preflight",
+      "message"
+    ],
+    "received_message_ids": [
+      "01a28268-e751-77cb-b23b-c2b43456d4e1"
+    ],
+    "pass": true
+  },
+  "sensitive_block": {
+    "unsigned_status": 400,
+    "unsigned_code": "ERR_IDENTITY_UNVERIFIED",
+    "signed_pending_status": 400,
+    "signed_pending_code": "ERR_APPROVAL_REQUIRED",
+    "pass": true
+  },
+  "pass": true
+}

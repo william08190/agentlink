@@ -1,0 +1,36 @@
+{
+  "schema": "agentlink-p26-api-v1",
+  "created_at": "2026-12-17T05:10:05.239784+00:00",
+  "containers": {
+    "postgres_port": 55790,
+    "redis_port": 55791
+  },
+  "http_ports": {
+    "node1": 55814,
+    "node2": 55816
+  },
+  "health": {
+    "node1": 200,
+    "node2": 200
+  },
+  "cross_node_http": {
+    "send_status": 201,
+    "message_id": "01a28268-62bb-7413-ad88-ba578671dbd9",
+    "received_on_node2": false,
+    "errors": [],
+    "event_types_seen": [
+      "preflight",
+      "message"
+    ],
+    "received_message_ids": [],
+    "pass": false
+  },
+  "sensitive_block": {
+    "unsigned_status": 400,
+    "unsigned_code": "ERR_IDENTITY_UNVERIFIED",
+    "signed_pending_status": 400,
+    "signed_pending_code": "ERR_APPROVAL_REQUIRED",
+    "pass": true
+  },
+  "pass": false
+}

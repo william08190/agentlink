@@ -1,0 +1,15 @@
+{
+  "schema": "agentlink-p25-bridge-image-v1",
+  "image": "agentlink-bridge:local",
+  "created_at": "2026-12-17T13:02:06+0800",
+  "container_started": true,
+  "health": "OK: pid=1 age=0.0s agent=agentlink://local/agentlink-bridge gateway=True",
+  "health_ok": true,
+  "send_status": 201,
+  "message_id": "01a28261-0bd0-77b8-b017-ffec689d60c7",
+  "roundtrip_s": 60.03,
+  "reply": null,
+  "pass": false,
+  "logs": "gateway stream online: http://host.docker.internal:51894 -> agentlink://local/agentlink-bridge\nbridge online: agentlink://local/agentlink-bridge -> hermes-3 (poll 500ms, gateway=on)\n",
+  "mock_replies": "{\"message_id\": \"8eb65d6c-5d8c-4950-9a9b-858ef98afb5c\", \"subject\": \"Re: AgentLink relay 01a28261\", \"from_alias\": \"hermes-3\", \"body\": \"MOCK-HERMES-ACK: 来自 AgentLink 消息 01a28261-0bd0-77b8-b017-ffec689d60c7（发送方 agentlink://local/alice\", \"verification_status\": \"verified\", \"created_at\": \"2026-12-17T05:02:08Z\"}"
+}

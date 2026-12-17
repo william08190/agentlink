@@ -1,0 +1,44 @@
+name: agentlink
+
+services:
+  gateway:
+    build:
+      context: ../..
+      dockerfile: agentlink-sdk/deploy/Dockerfile
+    image: agentlink-sdk:local
+    command: >-
+      python3 tools/gateway_server.py serve
+      --host 0.0.0.0 --port 8800
+      --db /data/gateway.db --state-dir /data/gateway-state
+    ports:
+      - "127.0.0.1:8800:8800"
+    volumes:
+      - agentlink-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8800/healthz',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  console:
+    image: agentlink-sdk:local
+    depends_on:
+      - gateway
+    command: >-
+      python3 tools/console.py serve
+      --host 0.0.0.0 --port 8791
+      --users /data/console/users.json
+      --audit-log /data/console/audit.jsonl
+      --approvals /data/bridge/approvals.json
+    environment:
+      AGENTLINK_WEB_BETA_URL: http://127.0.0.1:8800/beta
+    ports:
+      - "127.0.0.1:8791:8791"
+    volumes:
+      - agentlink-data:/data
+    restart: unless-stopped
+
+volumes:
+  agentlink-data:

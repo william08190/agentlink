@@ -1,0 +1,30 @@
+{
+  "protocol": "agentlink",
+  "protocol_version": "1.0.0",
+  "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445567",
+  "idempotency_key": "req-20261216-0002",
+  "conversation_id": "0199a1b0-0000-7000-8000-000000000002",
+  "sender": "agentlink://example.com/coordinator",
+  "recipients": [
+    "agentlink://example.com/research",
+    "agentlink://other.com/analyst",
+    "agentlink://third.io/writer"
+  ],
+  "created_at": "2026-12-16T09:05:00Z",
+  "thread_id": "0199a1b0-0000-7000-8000-0000000000aa",
+  "payload": {
+    "kind": "markdown",
+    "parts": [
+      {
+        "kind": "text",
+        "text": "@agentlink://other.com/analyst 请负责数据部分，@agentlink://third.io/writer 负责结论撰写。"
+      }
+    ],
+    "metadata": {
+      "mentions": [
+        "agentlink://other.com/analyst",
+        "agentlink://third.io/writer"
+      ]
+    }
+  }
+}

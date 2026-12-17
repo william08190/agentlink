@@ -1,0 +1,67 @@
+{
+  "schema": "agentlink-p34-webhook-security-v1",
+  "created_at": "2026-12-17T05:59:26.836868+00:00",
+  "signature": {
+    "header": "sha256=67876723bbb5a35455bf7bbccfc9683393a0997c0d9e42486e9ae123ade8ace2",
+    "timestamp": "1797487167062",
+    "valid": true,
+    "rejects_wrong_secret": true,
+    "peer": "loopback",
+    "pass": true
+  },
+  "retry_backoff": {
+    "before_calls": 2,
+    "after_calls": 3,
+    "pending_after_failure": 1,
+    "drain1": {
+      "delivered": [
+        {
+          "url": "http://127.0.0.1:61789/dlq-hook",
+          "status": 200
+        }
+      ],
+      "failed": [],
+      "exhausted": [],
+      "pending": 0
+    },
+    "drain2": {
+      "delivered": [],
+      "failed": [],
+      "exhausted": [],
+      "pending": 0
+    },
+    "pass": true
+  },
+  "overlimit": {
+    "exhausted": [
+      {
+        "url": "http://127.0.0.1:1/hook",
+        "attempt": 3,
+        "next_at": 40.0,
+        "error": "ConnectionRefusedError: [Errno 61] Connection refused",
+        "created_at": 0.0,
+        "tier": "warning",
+        "depth": 1,
+        "body": "{\"type\": \"agentlink.dlq.alert\", \"tier\": \"warning\", \"depth\": 1, \"reason\": \"tier changed to warning\", \"thresholds\": {\"warning\": 1, \"critical\": 2}, \"occurred_at\": 1797487167.37803}",
+        "exhausted_at": 60.0
+      }
+    ],
+    "pending": 0,
+    "overlimit_count": 1,
+    "pass": true
+  },
+  "metrics": {
+    "dlq_depth": 3,
+    "dlq_warn_threshold": 1,
+    "dlq_critical_threshold": 3,
+    "dlq_alert": true,
+    "dlq_replayed": 0,
+    "dlq_webhook_enabled": true,
+    "dlq_alert_tier": "critical",
+    "dlq_alert_sent": 2,
+    "dlq_webhook_signed": true,
+    "dlq_webhook_retry_pending": 0,
+    "dlq_webhook_overlimit": 0
+  },
+  "pass": true
+}

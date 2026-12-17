@@ -1,0 +1,45 @@
+{
+  "name": "@agentlink/sdk",
+  "version": "1.0.0",
+  "description": "AgentLink protocol runtime SDK (TypeScript, zero runtime dependencies)",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./adapters/aweb": {
+      "types": "./dist/src/adapters/aweb.d.ts",
+      "import": "./dist/src/adapters/aweb.js"
+    },
+    "./console": {
+      "types": "./dist/src/console.d.ts",
+      "import": "./dist/src/console.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npx -y -p typescript@5 tsc -p .",
+    "test": "npm run build && node --test --test-concurrency=1 dist/tests/*.test.js",
+    "typecheck": "npx -y -p typescript@5 tsc -p . --noEmit",
+    "postbuild": "node -e \"const fs=require('node:fs');for(const f of ['dist/src/cli.js','dist/src/console-cli.js'])fs.chmodSync(f,0o755)\"",
+    "bench:transport": "node tools/bench-transport.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "bin": {
+    "agentlink-verify": "dist/src/cli.js",
+    "agentlink-console": "dist/src/console-cli.js"
+  }
+}

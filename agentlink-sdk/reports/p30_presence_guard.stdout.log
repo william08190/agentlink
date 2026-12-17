@@ -1,0 +1,203 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49847)
+Traceback (most recent call last):
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/http/server.py", line 449, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/http/server.py", line 415, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+Exception in thread stream-bus-ocal/bob:
+Traceback (most recent call last):
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/compat.py", line 416, in reader
+    groups = client.xreadgroup(
+        group, consumer, {stream: ">"},
+        count=10, block=self.block_ms)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/commands/core.py", line 8961, in xreadgroup
+    response = self.execute_command("XREADGROUP", *pieces, **options)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 957, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 979, in _execute_command
+    result = conn.retry.call_with_retry(
+        lambda: self._send_command_parse_response(
+    ...<3 lines>...
+        with_failure_count=True,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 162, in call_with_retry
+    raise error
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 142, in call_with_retry
+    return do()
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 980, in <lambda>
+    lambda: self._send_command_parse_response(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        conn, command_name, *args, **options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 909, in _send_command_parse_response
+    return self.parse_response(conn, command_name, **options)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1027, in parse_response
+    response = connection.read_response()
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1765, in read_response
+    response = self._parser.read_response(
+        disable_decoding=disable_decoding,
+        push_request=push_request,
+        timeout=timeout,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/resp3.py", line 42, in read_response
+    result = self._read_response(
+        disable_decoding=disable_decoding,
+        push_request=push_request,
+        timeout=timeout,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/resp3.py", line 68, in _read_response
+    raw = self._buffer.readline(timeout=timeout)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 177, in readline
+    self._read_from_socket(timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 101, in _read_from_socket
+    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)
+redis.exceptions.ConnectionError: Connection closed by server.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/compat.py", line 427, in reader
+    self._record_error(f"xreadgroup: {type(ex).__name__}: {str(ex)[:120]}")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/compat.py", line 608, in _record_error
+    print("redis-stream-bus error:", message, file=sys.stderr)
+                                                   ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+{
+  "schema": "agentlink-p30-presence-guard-v1",
+  "created_at": "2026-12-17T05:32:05.850052+00:00",
+  "ports": {
+    "node-1": 49843,
+    "node-2": 49845
+  },
+  "presence": {
+    "snapshots": {
+      "node-1": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "presence": {
+            "agent_id": "agentlink://local/bob",
+            "online": true,
+            "connections": 2,
+            "nodes": [
+              "node-1",
+              "node-2"
+            ]
+          }
+        }
+      },
+      "node-2": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "presence": {
+            "agent_id": "agentlink://local/bob",
+            "online": true,
+            "connections": 2,
+            "nodes": [
+              "node-1",
+              "node-2"
+            ]
+          }
+        }
+      }
+    },
+    "consistent": true,
+    "connections": [
+      2,
+      2
+    ],
+    "pass": true
+  },
+  "loop_guard": {
+    "node1_first": {
+      "allow": true,
+      "reason": "auto-reply allowed (hop 0->1)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": 1,
+      "remaining": 1
+    },
+    "node1_reserve": {
+      "allow": true,
+      "reason": "auto-reply allowed (hop 0->1)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": 1,
+      "remaining": 0
+    },
+    "node2_observe": {
+      "allow": false,
+      "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": null,
+      "remaining": 0
+    },
+    "node2_reserve": {
+      "allow": false,
+      "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": null,
+      "remaining": 0
+    },
+    "cross_node_pending": {
+      "observe_node1": {
+        "allow": false,
+        "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+        "conversation_id": "p30-conv",
+        "inbound_hop": 0,
+        "next_hop": null,
+        "remaining": 0
+      },
+      "reserve_node2": {
+        "allow": false,
+        "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+        "conversation_id": "p30-conv",
+        "inbound_hop": 0,
+        "next_hop": null,
+        "remaining": 0
+      },
+      "reserve_again_node1": {
+        "allow": false,
+        "reason": "no observed inbound message to auto-reply to",
+        "conversation_id": "p30-conv",
+        "inbound_hop": 0,
+        "next_hop": null,
+        "remaining": 0
+      }
+    },
+    "pass": true
+  },
+  "pass": true
+}

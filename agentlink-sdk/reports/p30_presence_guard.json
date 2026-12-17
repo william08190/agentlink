@@ -1,0 +1,110 @@
+{
+  "schema": "agentlink-p30-presence-guard-v1",
+  "created_at": "2026-12-17T05:32:05.850052+00:00",
+  "ports": {
+    "node-1": 49843,
+    "node-2": 49845
+  },
+  "presence": {
+    "snapshots": {
+      "node-1": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "presence": {
+            "agent_id": "agentlink://local/bob",
+            "online": true,
+            "connections": 2,
+            "nodes": [
+              "node-1",
+              "node-2"
+            ]
+          }
+        }
+      },
+      "node-2": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "presence": {
+            "agent_id": "agentlink://local/bob",
+            "online": true,
+            "connections": 2,
+            "nodes": [
+              "node-1",
+              "node-2"
+            ]
+          }
+        }
+      }
+    },
+    "consistent": true,
+    "connections": [
+      2,
+      2
+    ],
+    "pass": true
+  },
+  "loop_guard": {
+    "node1_first": {
+      "allow": true,
+      "reason": "auto-reply allowed (hop 0->1)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": 1,
+      "remaining": 1
+    },
+    "node1_reserve": {
+      "allow": true,
+      "reason": "auto-reply allowed (hop 0->1)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": 1,
+      "remaining": 0
+    },
+    "node2_observe": {
+      "allow": false,
+      "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": null,
+      "remaining": 0
+    },
+    "node2_reserve": {
+      "allow": false,
+      "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+      "conversation_id": "p30-conv",
+      "inbound_hop": 0,
+      "next_hop": null,
+      "remaining": 0
+    },
+    "cross_node_pending": {
+      "observe_node1": {
+        "allow": false,
+        "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+        "conversation_id": "p30-conv",
+        "inbound_hop": 0,
+        "next_hop": null,
+        "remaining": 0
+      },
+      "reserve_node2": {
+        "allow": false,
+        "reason": "auto-reply budget exhausted (1 replies per 600000ms)",
+        "conversation_id": "p30-conv",
+        "inbound_hop": 0,
+        "next_hop": null,
+        "remaining": 0
+      },
+      "reserve_again_node1": {
+        "allow": false,
+        "reason": "no observed inbound message to auto-reply to",
+        "conversation_id": "p30-conv",
+        "inbound_hop": 0,
+        "next_hop": null,
+        "remaining": 0
+      }
+    },
+    "pass": true
+  },
+  "pass": true
+}

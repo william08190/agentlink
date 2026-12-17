@@ -1,0 +1,342 @@
+{
+  "agent_id": "agentlink://local/alice",
+  "binds_old": [
+    {
+      "transport": "aweb",
+      "address": "local/alice",
+      "host_id": "ws-old",
+      "did": "did:key:z6MkOld"
+    }
+  ],
+  "binds_new": [
+    {
+      "transport": "aweb",
+      "address": "local/alice",
+      "host_id": "ws-new",
+      "did": "did:key:z6MkNew"
+    }
+  ],
+  "keys": {
+    "k0": {
+      "ed_seed_b64": "Hx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8=",
+      "x_seed_b64": "ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA=",
+      "kid": "al-key-1f5fe64ec2f8c901",
+      "bundle": {
+        "agent_id": "agentlink://local/alice",
+        "kid": "al-key-1f5fe64ec2f8c901",
+        "x25519_public": "BkU/zZzvWh9TrMT5QhBMDI6eJ9XHs39VB83NFigQWWM=",
+        "ed25519_public": "QwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd4="
+      }
+    },
+    "k1": {
+      "ed_seed_b64": "ISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISE=",
+      "x_seed_b64": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI=",
+      "kid": "al-key-48cca97f8993ffae",
+      "bundle": {
+        "agent_id": "agentlink://local/alice",
+        "kid": "al-key-48cca97f8993ffae",
+        "x25519_public": "D6poTtKIZ7l/Smot7l34zpdOdrcBjj8iocTPJnhXDyA=",
+        "ed25519_public": "iEuIV/TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs="
+      }
+    },
+    "k2": {
+      "ed_seed_b64": "IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyM=",
+      "x_seed_b64": "JCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQ=",
+      "kid": "al-key-8a382c2a33e42c4f",
+      "bundle": {
+        "agent_id": "agentlink://local/alice",
+        "kid": "al-key-8a382c2a33e42c4f",
+        "x25519_public": "BLzS4NAPLM5f6PHGwvvsXAf6VuOqXIilaJl12Is/zgU=",
+        "ed25519_public": "dPhc2jTRwnxGIUhHMekVecPZxs/A2UsoGqEekWIFiqk="
+      }
+    }
+  },
+  "did_private_seed_b64": "KSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSk=",
+  "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE",
+  "chain": {
+    "agent_id": "agentlink://local/alice",
+    "docs": [
+      {
+        "protocol": "agentlink",
+        "doc_type": "identity",
+        "version": 1,
+        "agent_id": "agentlink://local/alice",
+        "epoch": 0,
+        "keys": {
+          "signing": {
+            "kid": "al-key-1f5fe64ec2f8c901",
+            "algorithm": "Ed25519",
+            "public_key": "QwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd4="
+          },
+          "encryption": {
+            "kid": "al-key-1f5fe64ec2f8c901",
+            "algorithm": "X25519",
+            "public_key": "BkU/zZzvWh9TrMT5QhBMDI6eJ9XHs39VB83NFigQWWM="
+          }
+        },
+        "bindings": [
+          {
+            "transport": "aweb",
+            "address": "local/alice",
+            "host_id": "ws-old",
+            "did": "did:key:z6MkOld"
+          }
+        ],
+        "updated_at": "2026-12-16T00:00:00Z",
+        "did_binding": {
+          "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE",
+          "payload": {
+            "agent_id": "agentlink://local/alice",
+            "epoch": 0,
+            "signing_key": "QwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd4=",
+            "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "sIcH96dNNCF0wf7oyBBvpP7yMjAI4UDuMm6xBkGDNs7aW+fK1/Wsviws/UowpKUrdBG0DVXpnTEPbydm5OiyBA=="
+          }
+        },
+        "signature": {
+          "key_id": "al-key-1f5fe64ec2f8c901",
+          "algorithm": "Ed25519",
+          "value": "ka4ZMm8XvTHnLypY56qOfG8hZjqvJ+Eo8b+v+l2qngY6csM16c9M6IlfeJ4WaWqwPP0TloBWcSJs1usp7WKIBg=="
+        }
+      },
+      {
+        "protocol": "agentlink",
+        "doc_type": "identity",
+        "version": 1,
+        "agent_id": "agentlink://local/alice",
+        "epoch": 1,
+        "keys": {
+          "signing": {
+            "kid": "al-key-48cca97f8993ffae",
+            "algorithm": "Ed25519",
+            "public_key": "iEuIV/TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs="
+          },
+          "encryption": {
+            "kid": "al-key-48cca97f8993ffae",
+            "algorithm": "X25519",
+            "public_key": "D6poTtKIZ7l/Smot7l34zpdOdrcBjj8iocTPJnhXDyA="
+          }
+        },
+        "bindings": [
+          {
+            "transport": "aweb",
+            "address": "local/alice",
+            "host_id": "ws-new",
+            "did": "did:key:z6MkNew"
+          }
+        ],
+        "updated_at": "2026-12-16T00:01:00Z",
+        "did_binding": {
+          "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE",
+          "payload": {
+            "agent_id": "agentlink://local/alice",
+            "epoch": 1,
+            "signing_key": "iEuIV/TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs=",
+            "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "87/lhLsgqjWeJDxlGf0UdA4YwUNnwLEfssxW7GveWR7E8knBrKVVoplRNdiKKyIZiaEuWrlQiKG3QO299jzVDg=="
+          }
+        },
+        "signature": {
+          "key_id": "al-key-48cca97f8993ffae",
+          "algorithm": "Ed25519",
+          "value": "T5tKjvr2LQT9/ntIPqEob1+mwp9vk1UW+oK60FcpCvt/pCg5ntjmt1AyIxNvwHc5m4Ldkns148UMRaXXPA/oCA=="
+        }
+      },
+      {
+        "protocol": "agentlink",
+        "doc_type": "identity",
+        "version": 1,
+        "agent_id": "agentlink://local/alice",
+        "epoch": 2,
+        "keys": {
+          "signing": {
+            "kid": "al-key-8a382c2a33e42c4f",
+            "algorithm": "Ed25519",
+            "public_key": "dPhc2jTRwnxGIUhHMekVecPZxs/A2UsoGqEekWIFiqk="
+          },
+          "encryption": {
+            "kid": "al-key-8a382c2a33e42c4f",
+            "algorithm": "X25519",
+            "public_key": "BLzS4NAPLM5f6PHGwvvsXAf6VuOqXIilaJl12Is/zgU="
+          }
+        },
+        "bindings": [
+          {
+            "transport": "aweb",
+            "address": "local/alice",
+            "host_id": "ws-new",
+            "did": "did:key:z6MkNew"
+          }
+        ],
+        "updated_at": "2026-12-16T00:03:00Z",
+        "did_binding": {
+          "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE",
+          "payload": {
+            "agent_id": "agentlink://local/alice",
+            "epoch": 2,
+            "signing_key": "dPhc2jTRwnxGIUhHMekVecPZxs/A2UsoGqEekWIFiqk=",
+            "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "U0CBt9STjeHG4/ZqVToq4lIB6dcMNarzu09xbY/crZBxF4twh/GifvdC/ey+5tuGIqwxzXvmC6oeVwD8rQJsDg=="
+          }
+        },
+        "signature": {
+          "key_id": "al-key-8a382c2a33e42c4f",
+          "algorithm": "Ed25519",
+          "value": "k3OIOB1b8z9tmacY/mAZsh3W7yj3lsarBU2rzlvkZB+rw/QswDc6+zepCu7hTrAFcLgBa2tzzs+M/UASaJ7pAA=="
+        }
+      }
+    ],
+    "proofs": [
+      {
+        "protocol": "agentlink",
+        "doc_type": "migration",
+        "version": 1,
+        "agent_id": "agentlink://local/alice",
+        "from_epoch": 0,
+        "to_epoch": 1,
+        "reason": "host-migration",
+        "prev_doc_hash": "sha256:d2f3782f5d0ffec7763b46daf736810b6bdc6e81f3de374f11e1f5ca39cc2b91",
+        "next_doc_hash": "sha256:9b76d78653ff035e072b124d4a3e1caa51d302d3dd3846809b7c2f5162d16ec6",
+        "next_doc": {
+          "protocol": "agentlink",
+          "doc_type": "identity",
+          "version": 1,
+          "agent_id": "agentlink://local/alice",
+          "epoch": 1,
+          "keys": {
+            "signing": {
+              "kid": "al-key-48cca97f8993ffae",
+              "algorithm": "Ed25519",
+              "public_key": "iEuIV/TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs="
+            },
+            "encryption": {
+              "kid": "al-key-48cca97f8993ffae",
+              "algorithm": "X25519",
+              "public_key": "D6poTtKIZ7l/Smot7l34zpdOdrcBjj8iocTPJnhXDyA="
+            }
+          },
+          "bindings": [
+            {
+              "transport": "aweb",
+              "address": "local/alice",
+              "host_id": "ws-new",
+              "did": "did:key:z6MkNew"
+            }
+          ],
+          "updated_at": "2026-12-16T00:01:00Z",
+          "did_binding": {
+            "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE",
+            "payload": {
+              "agent_id": "agentlink://local/alice",
+              "epoch": 1,
+              "signing_key": "iEuIV/TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs=",
+              "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE"
+            },
+            "signature": {
+              "algorithm": "Ed25519",
+              "value": "87/lhLsgqjWeJDxlGf0UdA4YwUNnwLEfssxW7GveWR7E8knBrKVVoplRNdiKKyIZiaEuWrlQiKG3QO299jzVDg=="
+            }
+          },
+          "signature": {
+            "key_id": "al-key-48cca97f8993ffae",
+            "algorithm": "Ed25519",
+            "value": "T5tKjvr2LQT9/ntIPqEob1+mwp9vk1UW+oK60FcpCvt/pCg5ntjmt1AyIxNvwHc5m4Ldkns148UMRaXXPA/oCA=="
+          }
+        },
+        "old_authorization": {
+          "key_id": "al-key-1f5fe64ec2f8c901",
+          "algorithm": "Ed25519",
+          "value": "88AzPtcAW9iWZHZVGgmr4sDU+cad7VlKxuDgNibN/DlN+ndekhDr1ty3wm8WZe7HHCv4/G/iseIdz1+8X5BHAA=="
+        },
+        "new_authorization": {
+          "key_id": "al-key-48cca97f8993ffae",
+          "algorithm": "Ed25519",
+          "value": "Paae7Vtqv/R2rfUHpNTbh4CluI5wQ62PzpT/G0JjkoGZiSk/y3xo+vgwiC7y8mb37hPcECpVGGWU/JUn7tlQAQ=="
+        },
+        "effective_at": "2026-12-16T00:01:00Z"
+      },
+      {
+        "protocol": "agentlink",
+        "doc_type": "migration",
+        "version": 1,
+        "agent_id": "agentlink://local/alice",
+        "from_epoch": 1,
+        "to_epoch": 2,
+        "reason": "key-rotation",
+        "prev_doc_hash": "sha256:9b76d78653ff035e072b124d4a3e1caa51d302d3dd3846809b7c2f5162d16ec6",
+        "next_doc_hash": "sha256:2cdee8b89f905268e015974fb48d6f675bb027c5e2957a23e7824dc173bd4e96",
+        "next_doc": {
+          "protocol": "agentlink",
+          "doc_type": "identity",
+          "version": 1,
+          "agent_id": "agentlink://local/alice",
+          "epoch": 2,
+          "keys": {
+            "signing": {
+              "kid": "al-key-8a382c2a33e42c4f",
+              "algorithm": "Ed25519",
+              "public_key": "dPhc2jTRwnxGIUhHMekVecPZxs/A2UsoGqEekWIFiqk="
+            },
+            "encryption": {
+              "kid": "al-key-8a382c2a33e42c4f",
+              "algorithm": "X25519",
+              "public_key": "BLzS4NAPLM5f6PHGwvvsXAf6VuOqXIilaJl12Is/zgU="
+            }
+          },
+          "bindings": [
+            {
+              "transport": "aweb",
+              "address": "local/alice",
+              "host_id": "ws-new",
+              "did": "did:key:z6MkNew"
+            }
+          ],
+          "updated_at": "2026-12-16T00:03:00Z",
+          "did_binding": {
+            "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE",
+            "payload": {
+              "agent_id": "agentlink://local/alice",
+              "epoch": 2,
+              "signing_key": "dPhc2jTRwnxGIUhHMekVecPZxs/A2UsoGqEekWIFiqk=",
+              "did": "did:key:z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE"
+            },
+            "signature": {
+              "algorithm": "Ed25519",
+              "value": "U0CBt9STjeHG4/ZqVToq4lIB6dcMNarzu09xbY/crZBxF4twh/GifvdC/ey+5tuGIqwxzXvmC6oeVwD8rQJsDg=="
+            }
+          },
+          "signature": {
+            "key_id": "al-key-8a382c2a33e42c4f",
+            "algorithm": "Ed25519",
+            "value": "k3OIOB1b8z9tmacY/mAZsh3W7yj3lsarBU2rzlvkZB+rw/QswDc6+zepCu7hTrAFcLgBa2tzzs+M/UASaJ7pAA=="
+          }
+        },
+        "old_authorization": {
+          "key_id": "al-key-48cca97f8993ffae",
+          "algorithm": "Ed25519",
+          "value": "kHI1ZODuc0i8GYSry7khANWnv0xh3g/U/KCrrJcIFjYo9UqlqFNpSv7pOPDw+u4b/pc4bUsujA5cXenjARjQCg=="
+        },
+        "new_authorization": {
+          "key_id": "al-key-8a382c2a33e42c4f",
+          "algorithm": "Ed25519",
+          "value": "o8tfnqjXsQSEt13BYoXLG2HhFMFC+MF+ECuYSsukxGJ9pNZQGo3zg6Iff7ATz2AO0NB2ariQGYAsdnlJCUxXBg=="
+        },
+        "effective_at": "2026-12-16T00:03:00Z"
+      }
+    ]
+  },
+  "doc_hashes": [
+    "sha256:d2f3782f5d0ffec7763b46daf736810b6bdc6e81f3de374f11e1f5ca39cc2b91",
+    "sha256:9b76d78653ff035e072b124d4a3e1caa51d302d3dd3846809b7c2f5162d16ec6",
+    "sha256:2cdee8b89f905268e015974fb48d6f675bb027c5e2957a23e7824dc173bd4e96"
+  ]
+}

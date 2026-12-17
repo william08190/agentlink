@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentlink.dev/schemas/v1/receipt.schema.json",
+  "title": "AgentLink Delivery Receipt v1",
+  "description": "State-transition receipt for a message. Idempotent on (message_id, state, actor).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "protocol_version", "message_id", "state", "actor", "occurred_at"],
+  "properties": {
+    "protocol": { "const": "agentlink" },
+    "protocol_version": { "const": "1.0.0" },
+    "message_id": { "$ref": "common.schema.json#/$defs/UuidV7" },
+    "state": {
+      "type": "string",
+      "enum": ["accepted", "persisted", "delivered", "read", "processed", "replied", "failed", "expired"]
+    },
+    "actor": {
+      "type": "string",
+      "description": "AgentId URI or 'server'."
+    },
+    "occurred_at": { "$ref": "common.schema.json#/$defs/DateTime" },
+    "detail": { "type": ["string", "null"] },
+    "error_code": { "type": "string" },
+    "signature": { "$ref": "common.schema.json#/$defs/Signature" }
+  }
+}

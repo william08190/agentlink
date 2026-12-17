@@ -1,0 +1,20 @@
+{
+  "schema": "agentlink-p27-streams-v1",
+  "created_at": "2026-12-17T05:18:21.860361+00:00",
+  "ports": {
+    "node1": 59649,
+    "node2": 59651,
+    "postgres": 59622,
+    "redis": 59627
+  },
+  "send_debug": {
+    "status": 400,
+    "body": {
+      "ok": false,
+      "error": "ERR_INVALID_ENVELOPE",
+      "detail": "invalid literal for int() with base 10: '1797484706326-0'"
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/tools/multinode_streams_smoke.py\", line 114, in main\n    mid = str(sent[\"message_id\"])\n              ~~~~^^^^^^^^^^^^^^\nKeyError: 'message_id'\n",
+  "pass": false
+}

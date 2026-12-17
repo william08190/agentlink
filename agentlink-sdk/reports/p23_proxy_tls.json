@@ -1,0 +1,52 @@
+{
+  "schema": "agentlink-p23-proxy-tls-v1",
+  "generated_at": "2026-12-17T12:44:01+0800",
+  "conditions": {
+    "certificates": "throwaway internal CA + localhost SAN; no public CA",
+    "network": "loopback + local Docker random host ports",
+    "production_ports": "not used"
+  },
+  "results": [
+    {
+      "proxy": "nginx",
+      "image": "nginx:alpine",
+      "upstream": "host.docker.internal:60154",
+      "host_port": 60159,
+      "health_status": 200,
+      "health_body": {
+        "ok": true,
+        "service": "agentlink-gateway"
+      },
+      "certificate": {
+        "subject": "CN=localhost,O=AgentLink Local Test,C=CN",
+        "issuer": "CN=AgentLink Local Test CA,O=AgentLink Local Test,C=CN",
+        "not_valid_after": "2026-12-19T04:44:00+00:00"
+      },
+      "sse_message_id": "01a28250-74c2-7de9-a2fe-9cd5eb207b75",
+      "sse_delivered": true,
+      "sse_errors": [],
+      "pass": true
+    },
+    {
+      "proxy": "caddy",
+      "image": "caddy:2-alpine",
+      "upstream": "host.docker.internal:60154",
+      "host_port": 60169,
+      "health_status": 200,
+      "health_body": {
+        "ok": true,
+        "service": "agentlink-gateway"
+      },
+      "certificate": {
+        "subject": "CN=localhost,O=AgentLink Local Test,C=CN",
+        "issuer": "CN=AgentLink Local Test CA,O=AgentLink Local Test,C=CN",
+        "not_valid_after": "2026-12-19T04:44:00+00:00"
+      },
+      "sse_message_id": "01a28250-774e-7907-8631-dbce9349e768",
+      "sse_delivered": true,
+      "sse_errors": [],
+      "pass": true
+    }
+  ],
+  "pass": true
+}

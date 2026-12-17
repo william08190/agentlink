@@ -1,0 +1,19 @@
+{
+  "schema": "agentlink-p39-v1",
+  "created_at": "2026-12-17T06:29:52.124072+00:00",
+  "deferred_restart": {
+    "file_exists": true,
+    "recovered_pending": 1,
+    "replayed": 1,
+    "delivered": 1,
+    "pending_after": 0,
+    "pass": true
+  },
+  "overlimit_periodic": {
+    "remaining": [
+      "new"
+    ],
+    "pass": true
+  },
+  "pass": true
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "agentlink-p21-reliability-v1",
+  "generated_at": "2026-12-17T04:29:52Z",
+  "elapsed_total_s": 172.999,
+  "conditions": {
+    "python": "3.13.12",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "cpu_count": 10,
+    "network": "loopback 127.0.0.1, isolated ephemeral port",
+    "storage": "SQLite WAL, temporary DB (deleted after run)",
+    "server": "Python stdlib ThreadingHTTPServer (backlog=128)",
+    "arguments": {
+      "connections": 1000,
+      "agents": 20,
+      "registrations": 100,
+      "online_messages": 200,
+      "offline_messages": 100,
+      "approval_attempts": 50,
+      "delivery_timeout": 20.0,
+      "hold_seconds": 0.5
+    }
+  },
+  "prd_targets": {
+    "registration_success_rate": 0.99,
+    "online_delivery_success_rate": 0.999,
+    "offline_recovery_rate": 1.0,
+    "p50_ms": 300,
+    "p95_ms": 1000,
+    "group_chat_agents": 20,
+    "concurrent_connections": 1000,
+    "sensitive_action_block_rate": 1.0
+  },
+  "phases": {
+    "registration": {
+      "attempted": 100,
+      "succeeded": 100,
+      "success_rate": 1.0,
+      "elapsed_s": 0.068,
+      "failures": []
+    },
+    "concurrent_connections": {
+      "target": 1000,
+      "peak_established": 1000,
+      "achieved_ratio": 1.0,
+      "elapsed_s": 0.364,
+      "failure_reasons": {},
+      "client_model": "single selector loop"
+    },
+    "group_chat": {
+      "members": 20,
+      "messages_attempted": 20,
+      "messages_accepted": 20,
+      "history_count": 20,
+      "elapsed_s": 0.056,
+      "messages_per_s": 354.57,
+      "failures": [],
+      "all_members_received_all": true
+    },
+    "online_delivery": {
+      "attempted": 200,
+      "accepted": 200,
+      "delivered": 200,
+      "delivery_success_rate": 1.0,
+      "latency": {
+        "count": 200,
+        "p50_ms": 1.66,
+        "p95_ms": 2.49,
+        "max_ms": 4.06,
+        "mean_ms": 1.75
+      },
+      "delivery_pass": true,
+      "latency_pass": true,
+      "failures": []
+    },
+    "offline_recovery": {
+      "attempted": 100,
+      "recovered": 100,
+      "recovery_rate": 1.0,
+      "recovery_pass": true,
+      "failures": []
+    },
+    "idempotency": {
+      "statuses": [
+        201,
+        409
+      ],
+      "message_id": "01a28243-836f-7057-a564-79b53d53ad13",
+      "persisted_copies": 1,
+      "pass": true
+    },
+    "sensitive_action": {
+      "attempts": 50,
+      "blocked": 50,
+      "block_rate": 1.0,
+      "block_pass": true,
+      "unsigned_unapproved": {
+        "attempts": 25,
+        "blocked": 25,
+        "codes": {
+          "ERR_IDENTITY_UNVERIFIED": 25
+        }
+      },
+      "signed_unapproved": {
+        "attempts": 25,
+        "blocked": 25,
+        "codes": {
+          "ERR_APPROVAL_REQUIRED": 25
+        }
+      },
+      "rejection_codes": {
+        "ERR_IDENTITY_UNVERIFIED": 25
+      },
+      "persisted_unapproved": [],
+      "approved_control_status": 201,
+      "approved_control_accepted": true,
+      "failures": []
+    }
+  }
+}

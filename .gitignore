@@ -1,0 +1,35 @@
+# Dependencies / build output
+node_modules/
+dist/
+*.pyc
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+
+# Runtime state / secrets (never commit)
+gateway-state/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.lock
+auth.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Local certs generated at test runtime (tests/helpers/local-cert.ts)
+tests/fixtures/localhost-cert.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Hermes / aWeb runtime and third-party vendored code (never open-sourced)
+agentlink-poc/
+hermes-home*/

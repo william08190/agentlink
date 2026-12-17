@@ -1,0 +1,51 @@
+{
+  "schema": "agentlink-p25-bridge-image-v1",
+  "image": "agentlink-bridge:local",
+  "created_at": "2026-12-17T13:03:35+0800",
+  "container_started": true,
+  "health": "OK: pid=1 age=0.0s agent=agentlink://local/agentlink-bridge gateway=True",
+  "health_ok": true,
+  "send_status": 201,
+  "message_id": "01a28262-665c-742b-bb09-2db4dfa0e2d9",
+  "roundtrip_s": 0.62,
+  "reply": {
+    "message_id": "01a28262-6897-71fb-b0aa-ca3ce2ba45e9",
+    "created_at": "2026-12-17T05:03:37Z",
+    "envelope": {
+      "protocol": "agentlink",
+      "protocol_version": "1.0.0",
+      "message_id": "01a28262-6897-71fb-b0aa-ca3ce2ba45e9",
+      "idempotency_key": "01a28262-6897-71fb-b0aa-ca3ce2ba45ea",
+      "conversation_id": "01a28262-665c-742b-bb09-2db4dfa0e2db",
+      "sender": "agentlink://local/agentlink-bridge",
+      "recipients": [
+        "agentlink://local/alice"
+      ],
+      "created_at": "2026-12-17T05:03:37Z",
+      "payload": {
+        "kind": "text",
+        "parts": [
+          {
+            "kind": "text",
+            "text": "MOCK-HERMES-ACK: 来自 AgentLink 消息 01a28262-665c-742b-bb09-2db4dfa0e2d9（发送方 agentlink://local/alice"
+          }
+        ],
+        "metadata": {
+          "auto_reply": true,
+          "hermes_replied": true
+        }
+      },
+      "reply_to": "01a28262-665c-742b-bb09-2db4dfa0e2d9",
+      "signature": {
+        "signed_payload": "{\"conversation_id\":\"01a28262-665c-742b-bb09-2db4dfa0e2db\",\"created_at\":\"2026-12-17T05:03:37Z\",\"idempotency_key\":\"01a28262-6897-71fb-b0aa-ca3ce2ba45ea\",\"message_id\":\"01a28262-6897-71fb-b0aa-ca3ce2ba45e9\",\"payload\":{\"kind\":\"text\",\"metadata\":{\"auto_reply\":true,\"hermes_replied\":true},\"parts\":[{\"kind\":\"text\",\"text\":\"MOCK-HERMES-ACK: 来自 AgentLink 消息 01a28262-665c-742b-bb09-2db4dfa0e2d9（发送方 agentlink://local/alice\"}]},\"protocol\":\"agentlink\",\"protocol_version\":\"1.0.0\",\"recipients\":[\"agentlink://local/alice\"],\"reply_to\":\"01a28262-665c-742b-bb09-2db4dfa0e2d9\",\"sender\":\"agentlink://local/agentlink-bridge\"}",
+        "value": "kZbML+TQP4CbeWag0zGYHaRqAk82pdEZ3zjOl2xHQ5Y1qivUuQJxFYEJbWDkuQ1ozRSkOq6Xs26wxuK9hKgMCA==",
+        "key_id": "al-key-3fe89cf417232c2f",
+        "algorithm": "Ed25519"
+      }
+    }
+  },
+  "reply_signature_ok": true,
+  "reply_signature_detail": "",
+  "reply_text": "MOCK-HERMES-ACK: 来自 AgentLink 消息 01a28262-665c-742b-bb09-2db4dfa0e2d9（发送方 agentlink://local/alice",
+  "pass": true
+}

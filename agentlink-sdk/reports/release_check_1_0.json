@@ -1,0 +1,82 @@
+{
+  "schema": "agentlink-release-check-v1",
+  "created_at": "2026-12-17T07:31:06.715930+00:00",
+  "version": {
+    "python_sdk": "see agentlink/__init__.py",
+    "ts_sdk": "see agentlink-ts-sdk/package.json"
+  },
+  "python_tests": {
+    "cmd": "python3 -m pytest -q",
+    "cwd": "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk",
+    "returncode": 0,
+    "seconds": 34.86,
+    "tail": [
+      ".................................s...................................... [ 27%]",
+      "........................................................................ [ 54%]",
+      "..............................................s..s...................... [ 81%]",
+      ".................................................                        [100%]",
+      "262 passed, 3 skipped in 34.70s"
+    ]
+  },
+  "ts_tests": {
+    "cmd": "npm test",
+    "cwd": "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-ts-sdk",
+    "returncode": 0,
+    "seconds": 18.12,
+    "tail": [
+      "  duration_ms: 625.471708",
+      "  type: 'test'",
+      "  ...",
+      "1..167",
+      "# tests 167",
+      "# suites 0",
+      "# pass 167",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 16333.488584"
+    ]
+  },
+  "ts_typecheck": {
+    "cmd": "npm run typecheck",
+    "cwd": "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-ts-sdk",
+    "returncode": 0,
+    "seconds": 1.4,
+    "tail": [
+      "> @agentlink/sdk@1.0.0 typecheck",
+      "> npx -y -p typescript@5 tsc -p . --noEmit"
+    ]
+  },
+  "protocol_validate": {
+    "cmd": "python3 validate.py",
+    "cwd": "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-protocol",
+    "returncode": 0,
+    "seconds": 0.08,
+    "tail": [
+      "[OK] example valid: 01-text-dm.json",
+      "[OK] example valid: 02-group-with-mention.json",
+      "[OK] example valid: 03-task-request.json",
+      "[OK] example valid: 04-control-approval.json",
+      "[OK] example valid: 05-receipt.json",
+      "[OK] example valid: 06-task-result.json",
+      "[OK] negative test: unsigned control rejected",
+      "[OK] negative test: malformed AgentId rejected",
+      "[OK] structure test: pending approval is schema-valid (enforced at gateway, not schema)",
+      "[OK] negative test: invalid approval status enum rejected",
+      "==================================================",
+      "RESULT: PASS"
+    ]
+  },
+  "key_path_smoke": {
+    "register": true,
+    "send_signed": true,
+    "inbox": true,
+    "receipt": true,
+    "channel": true,
+    "healthz": true,
+    "metrics": true,
+    "pass": true
+  },
+  "pass": true
+}

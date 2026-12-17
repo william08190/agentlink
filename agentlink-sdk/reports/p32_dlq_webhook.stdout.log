@@ -1,0 +1,81 @@
+ALERT dlq_depth=1 threshold=1
+ALERT dlq_depth=2 threshold=1
+ALERT dlq_depth=3 threshold=1
+ALERT dlq_depth=4 threshold=1
+{
+  "schema": "agentlink-p32-webhook-v1",
+  "created_at": "2026-12-17T05:46:01.199678+00:00",
+  "observed": [
+    {
+      "depth": 1,
+      "webhook_calls": 1
+    },
+    {
+      "depth": 2,
+      "webhook_calls": 1
+    },
+    {
+      "depth": 3,
+      "webhook_calls": 2
+    },
+    {
+      "depth": 4,
+      "webhook_calls": 2
+    }
+  ],
+  "webhook": {
+    "url": "loopback mock only",
+    "calls": [
+      {
+        "body": {
+          "type": "agentlink.dlq.alert",
+          "tier": "warning",
+          "depth": 1,
+          "reason": "tier changed to warning",
+          "thresholds": {
+            "warning": 1,
+            "critical": 3
+          },
+          "occurred_at": 1797486361.5084522
+        },
+        "path": "/dlq-hook",
+        "peer": "127.0.0.1"
+      },
+      {
+        "body": {
+          "type": "agentlink.dlq.alert",
+          "tier": "critical",
+          "depth": 3,
+          "reason": "tier changed to critical",
+          "thresholds": {
+            "warning": 1,
+            "critical": 3
+          },
+          "occurred_at": 1797486361.826049
+        },
+        "path": "/dlq-hook",
+        "peer": "127.0.0.1"
+      }
+    ],
+    "tiers": [
+      "warning",
+      "critical"
+    ],
+    "depths": [
+      1,
+      3
+    ],
+    "all_loopback": true
+  },
+  "metrics": {
+    "dlq_depth": 4,
+    "dlq_warn_threshold": 1,
+    "dlq_critical_threshold": 3,
+    "dlq_alert": true,
+    "dlq_replayed": 0,
+    "dlq_webhook_enabled": true,
+    "dlq_alert_tier": "critical",
+    "dlq_alert_sent": 2
+  },
+  "pass": true
+}

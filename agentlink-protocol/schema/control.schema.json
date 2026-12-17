@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentlink.dev/schemas/v1/control.schema.json",
+  "title": "AgentLink Control Block v1",
+  "description": "Structured, signed control actions. The ONLY way to trigger an agent action. Never derived from natural-language payload. Structure only: all approval states (none/pending/approved/denied/expired) are schema-valid. Enforcement of 'high-risk requires approved before EXECUTION' is the receiving gateway's policy job (SPEC §6), not structural validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "target", "args", "risk", "approval"],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "request_approval",
+        "grant_permission",
+        "revoke_permission",
+        "pause_agent",
+        "resume_agent",
+        "join_group",
+        "leave_group"
+      ],
+      "description": "Whitelisted control actions only."
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tool/permission/group the action applies to, e.g. shell.exec."
+    },
+    "args": {
+      "type": "object",
+      "description": "Structured arguments. Must match the target tool's declared schema."
+    },
+    "risk": { "$ref": "common.schema.json#/$defs/RiskLevel" },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "status": { "$ref": "common.schema.json#/$defs/ApprovalStatus" },
+        "approver": { "type": "string", "description": "e.g. human:alice@example.com" },
+        "expires_at": { "$ref": "common.schema.json#/$defs/DateTime" },
+        "receipt": { "type": "string", "description": "Server-signed approval receipt." }
+      }
+    }
+  }
+}

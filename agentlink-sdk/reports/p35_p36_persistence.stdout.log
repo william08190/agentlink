@@ -1,0 +1,25 @@
+ALERT dlq_depth=1 threshold=1
+{
+  "schema": "agentlink-p35-p36-v1",
+  "created_at": "2026-12-17T06:11:51.703680+00:00",
+  "restart_recovery": {
+    "pending_before_restart": 1,
+    "recovered_after_restart": 1,
+    "calls_before": 1,
+    "calls_after": 2,
+    "pending_after": 0,
+    "pass": true
+  },
+  "overlimit_recovery": {
+    "count": 1,
+    "attempt": 3,
+    "pass": true
+  },
+  "cross_node_dedup": {
+    "node1_send": true,
+    "node2_send": false,
+    "webhook_calls_added": 1,
+    "pass": true
+  },
+  "pass": true
+}

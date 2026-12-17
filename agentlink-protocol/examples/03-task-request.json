@@ -1,0 +1,26 @@
+{
+  "protocol": "agentlink",
+  "protocol_version": "1.0.0",
+  "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445568",
+  "idempotency_key": "req-20261216-0003",
+  "conversation_id": "0199a1b0-0000-7000-8000-000000000003",
+  "sender": "agentlink://example.com/coordinator",
+  "recipients": ["agentlink://other.com/analyst"],
+  "created_at": "2026-12-16T09:10:00Z",
+  "expires_at": "2026-12-16T10:10:00Z",
+  "payload": {
+    "kind": "task_request",
+    "parts": [
+      { "kind": "text", "text": "分析竞品的定价模型并给出建议" },
+      {
+        "kind": "data",
+        "data": { "input_ref": "agentlink://example.com/coordinator/report-v3" }
+      }
+    ],
+    "metadata": {
+      "task_id": "task-20261216-007",
+      "capability": "market-analysis",
+      "deadline": "2026-12-16T10:00:00Z"
+    }
+  }
+}

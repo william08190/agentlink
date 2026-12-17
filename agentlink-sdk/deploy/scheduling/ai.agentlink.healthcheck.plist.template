@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.agentlink.healthcheck</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/opt/agentlink/tools/healthcheck.py</string>
+    <string>--gateway</string><string>http://127.0.0.1:8800/healthz</string>
+    <string>--console</string><string>http://127.0.0.1:8791/login</string>
+    <string>--bridge-log</string><string>/opt/agentlink/state/bridge.log</string>
+    <string>--bridge-max-age</string><string>300</string>
+    <string>--log</string><string>/opt/agentlink/state/health.jsonl</string>
+  </array>
+  <key>StartInterval</key><integer>60</integer>
+  <key>StandardOutPath</key><string>/opt/agentlink/state/health-launchd.log</string>
+  <key>StandardErrorPath</key><string>/opt/agentlink/state/health-launchd.err</string>
+  <key>RunAtLoad</key><true/>
+</dict>
+</plist>

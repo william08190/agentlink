@@ -1,0 +1,22 @@
+webhook-alerter error: shared incr deferred: ConnectionError
+webhook-alerter error: load state: AttributeError: '_Legacy' object has no attribute 'load_retries'
+webhook-alerter error: load state: AttributeError: '_Legacy' object has no attribute 'load_retries'
+webhook-alerter error: shared incr deferred: ConnectionError
+{
+  "schema": "agentlink-p45-v1",
+  "created_at": "2026-12-17T07:05:04.685868+00:00",
+  "ttl_expiry_tombstone": {
+    "after_first": 7,
+    "after_replay": 7,
+    "pass": true
+  },
+  "legacy_fallback": {
+    "incr_calls": 1,
+    "pass": true
+  },
+  "non_blocking_lock": {
+    "other_process_acquired_during_redis_io": true,
+    "pass": true
+  },
+  "pass": true
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "agentlink-p40-v1",
+  "created_at": "2026-12-17T06:33:45.333944+00:00",
+  "concurrent_enqueue": {
+    "expected": 12,
+    "persisted": 12,
+    "distinct_event_ids": 12,
+    "pass": true
+  },
+  "no_duplicate_delivery": {
+    "delivered": 12,
+    "distinct": 12,
+    "drain_result": {
+      "delivered": 12,
+      "failed": 0,
+      "exhausted": 0,
+      "pending": 0,
+      "deferred_replayed": 0,
+      "lock_owner": "node-a"
+    },
+    "pass": true
+  },
+  "cross_node_metrics": {
+    "store_metrics": {
+      "drain_lock_skipped": 1
+    },
+    "node_a_view": 1,
+    "node_b_view": 1,
+    "node_a_cross": {
+      "drain_lock_skipped": 1
+    },
+    "pass": true
+  },
+  "bus_metrics": {
+    "cross_node_metrics": {
+      "drain_lock_skipped": 1
+    },
+    "pass": true
+  },
+  "pass": true
+}

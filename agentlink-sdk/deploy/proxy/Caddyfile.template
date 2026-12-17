@@ -1,0 +1,41 @@
+# AgentLink Caddy reverse-proxy template (TLS + SSE streaming + client filtering).
+# Replace __GATEWAY_UPSTREAM__ / __CONSOLE_UPSTREAM__ with host:port values.
+# Caddy core does not include a rate-limit directive; use a plugin or enforce
+# rate limits at the gateway / upstream proxy. The commented example below
+# shows the common caddy-ratelimit plugin syntax.
+
+:443 {
+    tls /etc/agentlink/certs/server.crt /etc/agentlink/certs/server.key
+
+    # IP allow-list example (uncomment and adjust for your VPN/LAN):
+    # @blocked not client_ip 127.0.0.1/32 10.0.0.0/8
+    # respond @blocked 403
+
+    # rate_limit {
+    #     zone agentlink {
+    #         key   {remote_host}
+    #         events 20
+    #         window 1s
+    #     }
+    # }
+
+    handle /v1/events* {
+        reverse_proxy __GATEWAY_UPSTREAM__ {
+            flush_interval -1
+            header_up Connection ""
+        }
+    }
+
+    handle /v1/ws* {
+        reverse_proxy __GATEWAY_UPSTREAM__
+    }
+
+    handle /console/* {
+        uri strip_prefix /console
+        reverse_proxy __CONSOLE_UPSTREAM__
+    }
+
+    handle {
+        reverse_proxy __GATEWAY_UPSTREAM__
+    }
+}

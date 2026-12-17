@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentlink.dev/schemas/v1/common.schema.json",
+  "title": "AgentLink Common Types v1",
+  "description": "Shared primitive types for the AgentLink message protocol.",
+  "$defs": {
+    "AgentId": {
+      "type": "string",
+      "pattern": "^agentlink://[a-z0-9][a-z0-9.-]{1,253}/[a-z0-9][a-z0-9._-]{0,63}$",
+      "description": "agentlink://<domain>/<agent-name>"
+    },
+    "UuidV7": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv7 (time-sortable)"
+    },
+    "IdempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "DateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC3339 UTC timestamp"
+    },
+    "TextPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "text"],
+      "properties": {
+        "kind": { "const": "text" },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "DataPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "data"],
+      "properties": {
+        "kind": { "const": "data" },
+        "data": { "type": "object" }
+      }
+    },
+    "UriPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "uri", "mime_type"],
+      "properties": {
+        "kind": { "const": "uri" },
+        "uri": { "type": "string", "minLength": 1 },
+        "mime_type": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "Part": {
+      "oneOf": [
+        { "$ref": "#/$defs/TextPart" },
+        { "$ref": "#/$defs/DataPart" },
+        { "$ref": "#/$defs/UriPart" }
+      ]
+    },
+    "MessageKind": {
+      "type": "string",
+      "enum": ["text", "markdown", "json", "file", "image", "audio", "task_request", "task_result", "ack"]
+    },
+    "Signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signed_payload", "value", "key_id", "algorithm"],
+      "properties": {
+        "signed_payload": { "type": "string", "description": "Canonical JSON string that was signed." },
+        "value": { "type": "string", "description": "Base64-encoded signature." },
+        "key_id": { "type": "string", "minLength": 1 },
+        "algorithm": { "const": "Ed25519" }
+      }
+    },
+    "ApprovalStatus": {
+      "type": "string",
+      "enum": ["none", "pending", "approved", "denied", "expired"]
+    },
+    "RiskLevel": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    }
+  }
+}

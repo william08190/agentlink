@@ -1,0 +1,67 @@
+{
+  "agent_id": "agentlink://interop.example/alice",
+  "ed25519_seed_b64": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+  "x25519_seed_b64": "ISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0A=",
+  "public_key_b64": "ebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=",
+  "x25519_public_b64": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns=",
+  "kid": "al-key-65b60673d6ed884b",
+  "keystore": {
+    "agent_id": "agentlink://interop.example/alice",
+    "kid": "al-key-65b60673d6ed884b",
+    "created_at": "2026-12-16T09:02:56.008666Z",
+    "x25519_private": "ISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0A=",
+    "x25519_public": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns=",
+    "ed25519_private": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+    "ed25519_public": "ebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ="
+  },
+  "envelope_unsigned": {
+    "protocol": "agentlink",
+    "protocol_version": "1.0.0",
+    "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+    "idempotency_key": "interop-fixed-key",
+    "conversation_id": "0199a1b0-0000-7000-8000-000000000001",
+    "sender": "agentlink://interop.example/alice",
+    "recipients": [
+      "agentlink://interop.example/bob"
+    ],
+    "created_at": "2026-12-16T09:00:00Z",
+    "payload": {
+      "kind": "text",
+      "parts": [
+        {
+          "kind": "text",
+          "text": "hello 你好 — AgentLink"
+        }
+      ]
+    }
+  },
+  "signed_envelope": {
+    "protocol": "agentlink",
+    "protocol_version": "1.0.0",
+    "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+    "idempotency_key": "interop-fixed-key",
+    "conversation_id": "0199a1b0-0000-7000-8000-000000000001",
+    "sender": "agentlink://interop.example/alice",
+    "recipients": [
+      "agentlink://interop.example/bob"
+    ],
+    "created_at": "2026-12-16T09:00:00Z",
+    "payload": {
+      "kind": "text",
+      "parts": [
+        {
+          "kind": "text",
+          "text": "hello 你好 — AgentLink"
+        }
+      ]
+    },
+    "signature": {
+      "signed_payload": "{\"conversation_id\":\"0199a1b0-0000-7000-8000-000000000001\",\"created_at\":\"2026-12-16T09:00:00Z\",\"idempotency_key\":\"interop-fixed-key\",\"message_id\":\"0199a1b2-c3d4-7e5f-8a90-112233445566\",\"payload\":{\"kind\":\"text\",\"parts\":[{\"kind\":\"text\",\"text\":\"hello 你好 — AgentLink\"}]},\"protocol\":\"agentlink\",\"protocol_version\":\"1.0.0\",\"recipients\":[\"agentlink://interop.example/bob\"],\"sender\":\"agentlink://interop.example/alice\"}",
+      "value": "VYz4Mg53Btt4Tv5gC6SUJ6i3Rp97m69hKaWooN9bEK3m+k8p2ZdvxhkswmmXGPtdkTtnCwnS7q2y6zAe0TBxBQ==",
+      "key_id": "al-key-65b60673d6ed884b",
+      "algorithm": "Ed25519"
+    }
+  },
+  "signed_payload": "{\"conversation_id\":\"0199a1b0-0000-7000-8000-000000000001\",\"created_at\":\"2026-12-16T09:00:00Z\",\"idempotency_key\":\"interop-fixed-key\",\"message_id\":\"0199a1b2-c3d4-7e5f-8a90-112233445566\",\"payload\":{\"kind\":\"text\",\"parts\":[{\"kind\":\"text\",\"text\":\"hello 你好 — AgentLink\"}]},\"protocol\":\"agentlink\",\"protocol_version\":\"1.0.0\",\"recipients\":[\"agentlink://interop.example/bob\"],\"sender\":\"agentlink://interop.example/alice\"}",
+  "signature_value": "VYz4Mg53Btt4Tv5gC6SUJ6i3Rp97m69hKaWooN9bEK3m+k8p2ZdvxhkswmmXGPtdkTtnCwnS7q2y6zAe0TBxBQ=="
+}

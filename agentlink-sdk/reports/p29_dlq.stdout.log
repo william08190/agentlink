@@ -1,0 +1,112 @@
+Exception in thread stream-bus-ocal/bob:
+Traceback (most recent call last):
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/compat.py", line 407, in reader
+    groups = client.xreadgroup(
+        group, consumer, {stream: ">"},
+        count=10, block=self.block_ms)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/commands/core.py", line 8961, in xreadgroup
+    response = self.execute_command("XREADGROUP", *pieces, **options)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 957, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 979, in _execute_command
+    result = conn.retry.call_with_retry(
+        lambda: self._send_command_parse_response(
+    ...<3 lines>...
+        with_failure_count=True,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 162, in call_with_retry
+    raise error
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/retry.py", line 142, in call_with_retry
+    return do()
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 980, in <lambda>
+    lambda: self._send_command_parse_response(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        conn, command_name, *args, **options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 909, in _send_command_parse_response
+    return self.parse_response(conn, command_name, **options)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/client.py", line 1027, in parse_response
+    response = connection.read_response()
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/connection.py", line 1765, in read_response
+    response = self._parser.read_response(
+        disable_decoding=disable_decoding,
+        push_request=push_request,
+        timeout=timeout,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/resp3.py", line 42, in read_response
+    result = self._read_response(
+        disable_decoding=disable_decoding,
+        push_request=push_request,
+        timeout=timeout,
+    )
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/resp3.py", line 68, in _read_response
+    raw = self._buffer.readline(timeout=timeout)
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 177, in readline
+    self._read_from_socket(timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/redis/_parsers/socket.py", line 101, in _read_from_socket
+    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)
+redis.exceptions.ConnectionError: Connection closed by server.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/william/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/compat.py", line 418, in reader
+    self._record_error(f"xreadgroup: {type(ex).__name__}: {str(ex)[:120]}")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/agentlink/compat.py", line 566, in _record_error
+    print("redis-stream-bus error:", message, file=sys.stderr)
+                                                   ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+{
+  "schema": "agentlink-p29-dlq-v1",
+  "created_at": "2026-12-17T05:28:40.131797+00:00",
+  "ports": {
+    "gateway": 64465,
+    "postgres": 64445,
+    "redis": 64446
+  },
+  "poison_and_alert": {
+    "dlq_id": "1797485330434-0",
+    "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "export_status": 200,
+    "export_count": 1,
+    "metrics_status": 200,
+    "dlq_depth": 1,
+    "dlq_alert": true,
+    "threshold": 1,
+    "pass": true
+  },
+  "replay": {
+    "status": 200,
+    "replayed": [
+      "1797485330434-0"
+    ],
+    "delivered": 1,
+    "delivered_after_second": 1,
+    "second_status": 200,
+    "second_already": [
+      "1797485330434-0"
+    ],
+    "pass": true
+  },
+  "delete_and_cli": {
+    "delete_status": 200,
+    "deleted": true,
+    "remaining": 0,
+    "cli_returncode": 0,
+    "cli_output": "[]\n",
+    "pass": true
+  },
+  "pass": true
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "agentlink-p31-guard-v1",
+  "created_at": "2026-12-17T05:41:55.028685+00:00",
+  "nodes": {
+    "node-1": {
+      "port": 53889,
+      "alice": "-E_igAP0CCTeuwLi2yKFMhkceBSwTG1wLPMdsBvv0OM",
+      "bob": "TpHX1FjMWMKu8HvBKWB4-WXc6eb09W9llKvKFb25MQw",
+      "guard_type": "SharedAutoReplyGuard"
+    },
+    "node-2": {
+      "port": 53893,
+      "alice": "lgXoySmf0NMW0siafC9HdoQCTdJVoOH3df0EUhzDFd8",
+      "bob": "6qTLYg3EDEQ6dOhZe_726pHYaPZbMdyeAwQgXNKuY-M",
+      "guard_type": "SharedAutoReplyGuard"
+    }
+  },
+  "cross_node_budget": {
+    "observe": {
+      "status": 201,
+      "decision": {
+        "allow": true,
+        "reason": "auto-reply allowed (hop 0->1)",
+        "conversation_id": "724b6b50-6684-70fd-8f09-c84b8fb8aadc",
+        "inbound_hop": 0,
+        "next_hop": 1,
+        "remaining": 1
+      }
+    },
+    "reserve": {
+      "status": 201,
+      "decision": {
+        "allow": true,
+        "reason": "auto-reply allowed (hop 0->1)",
+        "conversation_id": "724b6b50-6684-70fd-8f09-c84b8fb8aadc",
+        "inbound_hop": 0,
+        "next_hop": 1,
+        "remaining": 0
+      }
+    },
+    "blocked": {
+      "status": 429,
+      "error": "ERR_RATE_LIMIT",
+      "detail": "auto-reply blocked by loop guard: auto-reply budget exhausted (1 replies per 600000ms)"
+    },
+    "pass": true
+  },
+  "no_reply": {
+    "observe": {
+      "status": 201,
+      "decision": {
+        "allow": false,
+        "reason": "peer marked reply_policy=no_reply",
+        "conversation_id": "fed729be-4059-7dea-8eba-3a6f11f51dcd",
+        "inbound_hop": 0,
+        "next_hop": null,
+        "remaining": 1
+      }
+    },
+    "blocked": {
+      "status": 429,
+      "error": "ERR_RATE_LIMIT",
+      "detail": "auto-reply blocked by loop guard: peer marked reply_policy=no_reply"
+    },
+    "pass": true
+  },
+  "hop_limit": {
+    "observe": {
+      "status": 201,
+      "decision": {
+        "allow": false,
+        "reason": "hop limit reached (inbound hop=4, maxHop=4)",
+        "conversation_id": "2914b5d4-faf8-738c-816a-7bf2d226d69c",
+        "inbound_hop": 4,
+        "next_hop": null,
+        "remaining": 1
+      }
+    },
+    "blocked": {
+      "status": 429,
+      "error": "ERR_RATE_LIMIT",
+      "detail": "auto-reply blocked by loop guard: hop limit reached (inbound hop=4, maxHop=4)"
+    },
+    "pass": true
+  },
+  "reverse_pending": {
+    "observe": {
+      "status": 201,
+      "decision": {
+        "allow": true,
+        "reason": "auto-reply allowed (hop 0->1)",
+        "conversation_id": "7837656a-d066-757a-85f1-be0ee58be1d0",
+        "inbound_hop": 0,
+        "next_hop": 1,
+        "remaining": 1
+      }
+    },
+    "reserve": {
+      "status": 201,
+      "decision": {
+        "allow": true,
+        "reason": "auto-reply allowed (hop 0->1)",
+        "conversation_id": "7837656a-d066-757a-85f1-be0ee58be1d0",
+        "inbound_hop": 0,
+        "next_hop": 1,
+        "remaining": 0
+      }
+    },
+    "pass": true
+  },
+  "pass": true
+}

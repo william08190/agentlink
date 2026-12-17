@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentLink Console</title><style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--card:#fff;--text:#151b26;--muted:#5b6676;
+--bd:#e2e7ef;--ok:#0a6b2f;--okbg:#e4f4e9;--bad:#a4261d;--badbg:#fbe9e7;--warn:#7a4d00;
+--warnbg:#fff3d1;--accent:#234fc4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#171d27;--text:#e6ebf3;
+--muted:#98a3b5;--bd:#2a3341;--ok:#6fe3a1;--okbg:#11301f;--bad:#ff9e96;--badbg:#3a1a17;
+--warn:#ffd27a;--warnbg:#382b10;--accent:#8fb2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:5px 0;
+border-bottom:1px dashed var(--bd)}
+.row:last-child{border-bottom:0}
+.k{color:var(--muted);font-size:13px}.v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word-break:break-all}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}
+.warn{background:var(--warnbg);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.chain{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font-size:12px}
+.note{color:var(--muted);font-size:12.5px;margin-top:8px}
+textarea{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+background:var(--bg);color:var(--text);border:1px solid var(--bd);border-radius:8px;padding:10px}
+button{border:1px solid var(--bd);background:var(--card);color:var(--text);border-radius:8px;
+padding:7px 14px;font-size:13px;cursor:pointer;margin-right:8px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.msg{font-size:13px;margin-top:8px}
+</style></head><body><div class="wrap"><h1>AgentLink Console</h1><p class="sub">Generated 2026-12-16T07:34:20.853428Z · read-only report · private keys are never included</p><div class="card"><h2>Identity chain</h2><div class="row"><div class="k">Agent ID</div><div><span class="v">agentlink://local/alice</span></div></div><div class="row"><div class="k">Epoch</div><div><span class="v">1</span> <span class="note">(2 doc(s) in chain)</span></div></div><div class="row"><div class="k">Verification</div><div><span class="badge ok">valid</span></div></div><div class="row"><div class="k">Signing key</div><div><span class="v">al-key-3342489cd0660d72</span><br><span class="v">SHA256:3342:489C:D066:0D72:D75B:B2C2</span></div></div><div class="row"><div class="k">Encryption key</div><div><span class="v">al-key-3342489cd0660d72</span><br><span class="v">SHA256:FC82:8753:9929:1E68:8801:9E9E</span></div></div><div class="row"><div class="k">Binding</div><div><span class="v">aweb · local/alice · host=7e5b8f9d-rebuilt · did:key:z6MkuryRVq9wQKaDaPSZr5AB1SRiiC6cdWwykReh8cjkLduH</span></div></div><div class="row"><div class="k">DID assertion</div><div><span class="badge ok">valid</span> <span class="v">did:key:z6MkuryRVq9wQKaDaPSZr5AB1SRiiC6cdWwykReh8cjkLduH</span></div></div><div class="chain"><div class="chip">epoch 0 · host 7e5b8f9d-7a84-40b8-8db2-bde9a7efe4d7<br><span class="note">SHA256:B327:0D6F:87C1:A7BF:DEFD:020B</span></div><div class="chip">epoch 1 · host 7e5b8f9d-rebuilt<br><span class="note">SHA256:3342:489C:D066:0D72:D75B:B2C2</span></div></div><h2 style="margin-top:16px">Migrations</h2><table><thead><tr><th>Epoch</th><th>Reason</th><th>Effective at</th></tr></thead><tbody><tr><td>0 → 1</td><td>host-migration</td><td>2026-12-16T07:34:20.851757Z</td></tr></tbody></table></div><div class="card"><h2>Policy <span class="badge ok">valid</span></h2><p class="note">policies/default.json</p><h2 style="margin-top:4px">Roles</h2><table><thead><tr><th>Member</th><th>Role</th></tr></thead><tbody><tr><td><code>alice</code></td><td><span class="badge ok">owner</span></td></tr><tr><td><code>bob</code></td><td><span class="badge bad">member</span></td></tr></tbody></table><h2 style="margin-top:16px">Send rules <span class="note">default: member</span></h2><table><thead><tr><th>From</th><th>To</th><th>Decision</th><th>Reason</th></tr></thead><tbody><tr><td>guest</td><td>*</td><td><span class="badge bad">deny</span></td><td>guests cannot initiate conversations</td></tr></tbody></table><h2 style="margin-top:16px">Action (control) rules <span class="note">default: deny</span></h2><table><thead><tr><th>Role</th><th>Action</th><th>Max risk</th><th>Rights</th><th>Reason</th></tr></thead><tbody><tr><td>member</td><td>request_approval</td><td>low</td><td><span class="badge ok">allow</span></td><td></td></tr><tr><td>admin</td><td>*</td><td>medium</td><td><span class="badge ok">allow</span></td><td></td></tr><tr><td>admin</td><td>*</td><td>medium</td><td> <span class="badge ok">approve</span></td><td></td></tr><tr><td>owner</td><td>*</td><td>high</td><td><span class="badge ok">allow</span></td><td></td></tr><tr><td>owner</td><td>*</td><td>high</td><td> <span class="badge ok">approve</span></td><td></td></tr></tbody></table></div><div class="card"><h2>Keystore <span class="note">(public fingerprints only)</span></h2><div class="row"><div class="k">Agent ID</div><div class="v">agentlink://local/alice</div></div><div class="row"><div class="k">Key ID</div><div class="v">al-key-3342489cd0660d72</div></div><div class="row"><div class="k">Ed25519</div><div class="v">SHA256:3342:489C:D066:0D72:D75B:B2C2</div></div><div class="row"><div class="k">X25519</div><div class="v">SHA256:FC82:8753:9929:1E68:8801:9E9E</div></div><div class="row"><div class="k">Private key</div><div>held locally</div></div></div><div class="card"><h2>Published identity registry</h2><table><thead><tr><th>Agent</th><th>Chain</th><th>Epoch</th><th>Hosts</th></tr></thead><tbody><tr><td><code>agentlink://local/alice</code></td><td><span class="badge ok">valid</span></td><td>1</td><td>7e5b8f9d-rebuilt</td></tr></tbody></table></div></div></body></html>

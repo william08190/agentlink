@@ -1,0 +1,83 @@
+{
+  "schema": "agentlink-p27-streams-v1",
+  "created_at": "2026-12-17T05:19:08.130573+00:00",
+  "ports": {
+    "node1": 59969,
+    "node2": 59971,
+    "postgres": 59946,
+    "redis": 59951
+  },
+  "send_debug": {
+    "status": 201,
+    "body": {
+      "ok": true,
+      "message_id": "01a28270-aec4-7404-a9dd-2355808fe0b0",
+      "conversation_id": "01a28270-aec4-7404-a9dd-2355808fe0b2",
+      "status": "accepted",
+      "recipients": [
+        "agentlink://local/bob"
+      ],
+      "verdict": {
+        "ok": true,
+        "error": null,
+        "message_id": "01a28270-aec4-7404-a9dd-2355808fe0b0",
+        "state": "Processed",
+        "states_visited": [
+          "Accepted",
+          "Persisted",
+          "Delivered",
+          "Read",
+          "Processed"
+        ],
+        "control_executed": false,
+        "authz": null,
+        "notes": [
+          "protocol version accepted",
+          "JSON Schema valid",
+          "no control block -> nothing executable (payload stays data)",
+          "idempotency_key registered (new)",
+          "envelope accepted and processed"
+        ]
+      }
+    }
+  },
+  "cross_node": {
+    "send_status": 201,
+    "message_id": "01a28270-aec4-7404-a9dd-2355808fe0b0",
+    "received": true,
+    "errors": [],
+    "pass": true
+  },
+  "pending_reclaim": {
+    "message_id": "P27-PENDING-cbac9572",
+    "entry_id": "1797484752644-0",
+    "reclaimed": true,
+    "acked": true,
+    "pass": true
+  },
+  "dead_letter": {
+    "entries": [
+      {
+        "stream": "agentlink:events:agentlink://local/bob",
+        "entry_id": "1797484758847-0",
+        "payload": {},
+        "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+        "attempts": 4,
+        "moved_at": 1797484764.9734778
+      }
+    ],
+    "http_status": 200,
+    "http_count": 1,
+    "pass": true
+  },
+  "idempotency": {
+    "statuses": [
+      201,
+      409
+    ],
+    "second_error": "ERR_DUPLICATE",
+    "persisted_copies": 1,
+    "pass": true
+  },
+  "pass": true
+}

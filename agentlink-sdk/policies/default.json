@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "roles": {
+    "alice": "owner",
+    "bob": "member"
+  },
+  "send": {
+    "default": "member",
+    "rules": [
+      { "from": "guest", "to": "*", "allow": false, "reason": "guests cannot initiate conversations" }
+    ]
+  },
+  "actions": {
+    "default": "deny",
+    "rules": [
+      { "role": "member", "action": "request_approval", "risk_max": "low", "allow": true },
+      { "role": "admin", "action": "*", "risk_max": "medium", "allow": true },
+      { "role": "admin", "action": "*", "approve": true, "risk_max": "medium" },
+      { "role": "owner", "action": "*", "risk_max": "high", "allow": true },
+      { "role": "owner", "action": "*", "approve": true, "risk_max": "high" }
+    ]
+  }
+}

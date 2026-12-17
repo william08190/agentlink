@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentlink.dev/schemas/v1/message.schema.json",
+  "title": "AgentLink Message Body v1",
+  "description": "Message payload. All text inside parts is untrusted data, never executable commands.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["kind", "parts"],
+  "properties": {
+    "kind": { "$ref": "common.schema.json#/$defs/MessageKind" },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": { "$ref": "common.schema.json#/$defs/Part" }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional application metadata (priority, labels, etc.). Never used to grant authority."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "task_request" } } },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "required": ["task_id", "capability"],
+            "properties": {
+              "task_id": { "type": "string", "minLength": 1 },
+              "capability": { "type": "string", "minLength": 1 },
+              "deadline": { "$ref": "common.schema.json#/$defs/DateTime" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "agentlink-p47-v1",
+  "created_at": "2026-12-17T07:21:22.236692+00:00",
+  "per_tier_quota": {
+    "quotas": {
+      "warning": 3,
+      "critical": 2,
+      "default": 1
+    },
+    "delivered": [
+      "critical-0",
+      "critical-1",
+      "warning-0",
+      "warning-1",
+      "warning-2"
+    ],
+    "pass": true
+  },
+  "duplicate_replay": {
+    "calls_before": 5,
+    "calls_after_duplicate": 5,
+    "calls_after_new_event": 5,
+    "pending": 1,
+    "pass": true
+  },
+  "pass": true
+}

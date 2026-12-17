@@ -1,0 +1,10 @@
+load gateway 127.0.0.1:51529 (isolated temp DB)
+registration 1.0
+connections 1000 / 1000
+group chat 20 / 20
+reliability gateway 127.0.0.1:52662 (isolated temp DB)
+online 1.0 {'count': 200, 'p50_ms': 1.66, 'p95_ms': 2.49, 'max_ms': 4.06, 'mean_ms': 1.75}
+offline 1.0
+idempotency True
+approval 1.0
+results written: /Users/william/WorkBuddy/2026-12-16-10-22-36/agentlink-sdk/reports/p21_reliability.json

@@ -1,0 +1,25 @@
+# AgentLink cron template (local self-hosted, no public exposure).
+# Edit paths, then install with: crontab agentlink.cron.template
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=""
+
+# Health probe every minute; critical failures exit 2 and are logged as JSON.
+* * * * * /usr/bin/python3 /opt/agentlink/tools/healthcheck.py \
+  --gateway http://127.0.0.1:8800/healthz \
+  --console http://127.0.0.1:8791/login \
+  --bridge-log /opt/agentlink/state/bridge.log \
+  --bridge-max-age 300 \
+  --log /opt/agentlink/state/health.jsonl >> /opt/agentlink/state/health-cron.log 2>&1
+
+# Rotate gateway/console/bridge logs every hour (copytruncate, keep 5).
+0 * * * * /usr/bin/python3 /opt/agentlink/tools/rotate_logs.py \
+  --file /opt/agentlink/state/gateway.log \
+  --file /opt/agentlink/state/console.log \
+  --file /opt/agentlink/state/bridge.log \
+  --max-bytes 10485760 --keep 5 \
+  --log /opt/agentlink/state/rotate.jsonl >> /opt/agentlink/state/rotate-cron.log 2>&1
+
+# Encrypted backup daily at 03:15 (see encryption notes in deploy/README.md).
+15 3 * * * /opt/agentlink/bin/backup-encrypted.sh \
+  >> /opt/agentlink/state/backup-cron.log 2>&1

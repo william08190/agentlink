@@ -1,0 +1,656 @@
+{
+  "agent_ids": {
+    "alice": "agentlink://example.com/alice",
+    "bob": "agentlink://partner.org/bob"
+  },
+  "web_did": "did:web:example.com",
+  "bob_did": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn",
+  "did_document": {
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "id": "did:web:example.com",
+    "verificationMethod": [
+      {
+        "id": "did:web:example.com#key-1",
+        "type": "Multikey",
+        "controller": "did:web:example.com",
+        "publicKeyMultibase": "z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE"
+      }
+    ],
+    "assertionMethod": [
+      "did:web:example.com#key-1"
+    ]
+  },
+  "exporter_keystore": {
+    "agent_id": "agentlink://example.com/alice",
+    "kid": "al-key-8a47cf56c4b420a7",
+    "created_at": "2026-12-16T09:28:34.908559Z",
+    "x25519_private": "mpqampqampqampqampqampqampqampqampqampqampo=",
+    "x25519_public": "uWMqP+TaBTALYOxt+xbMRIfUIovKWa1A1lMTfQj5qGU=",
+    "ed25519_private": "mZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZk=",
+    "ed25519_public": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU="
+  },
+  "inputs": {
+    "chains": [
+      {
+        "agent_id": "agentlink://example.com/alice",
+        "docs": [
+          {
+            "protocol": "agentlink",
+            "doc_type": "identity",
+            "version": 1,
+            "agent_id": "agentlink://example.com/alice",
+            "epoch": 0,
+            "keys": {
+              "signing": {
+                "kid": "al-key-13cd1814d0ae882d",
+                "algorithm": "Ed25519",
+                "public_key": "4bcav9MjKAQmHkI/NlVva0GFvtQf39ANdpzhWjlPQ84="
+              },
+              "encryption": {
+                "kid": "al-key-13cd1814d0ae882d",
+                "algorithm": "X25519",
+                "public_key": "yR7dA5RfXUggcambzw1JIrJic9rKs4OHqfz0FRxtET0="
+              }
+            },
+            "bindings": [
+              {
+                "transport": "aweb",
+                "address": "example.com/alice",
+                "host_id": "ws-old",
+                "did": "did:web:example.com"
+              }
+            ],
+            "updated_at": "2026-12-16T09:00:00Z",
+            "did_binding": {
+              "did": "did:web:example.com",
+              "payload": {
+                "agent_id": "agentlink://example.com/alice",
+                "epoch": 0,
+                "signing_key": "4bcav9MjKAQmHkI/NlVva0GFvtQf39ANdpzhWjlPQ84=",
+                "did": "did:web:example.com"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "value": "ANGBNtnweMUOPbVY9unOZg7rcKEaN6XW96Ea56Bsd88Rhw7+k4nf3TT4KHSu/fq8BhD2xg89aLBcpNpXCifAAg=="
+              }
+            },
+            "signature": {
+              "key_id": "al-key-13cd1814d0ae882d",
+              "algorithm": "Ed25519",
+              "value": "78z54O2fmpK6qeF/odBCojT79vVOX1Sy87kOdf1nbWuOe1Fji73Xk7vwtVjXZ0NxB5Lpo5kEnt5pc/TZb9JxDg=="
+            }
+          },
+          {
+            "protocol": "agentlink",
+            "doc_type": "identity",
+            "version": 1,
+            "agent_id": "agentlink://example.com/alice",
+            "epoch": 1,
+            "keys": {
+              "signing": {
+                "kid": "al-key-8a47cf56c4b420a7",
+                "algorithm": "Ed25519",
+                "public_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU="
+              },
+              "encryption": {
+                "kid": "al-key-8a47cf56c4b420a7",
+                "algorithm": "X25519",
+                "public_key": "uWMqP+TaBTALYOxt+xbMRIfUIovKWa1A1lMTfQj5qGU="
+              }
+            },
+            "bindings": [
+              {
+                "transport": "aweb",
+                "address": "example.com/alice",
+                "host_id": "ws-new",
+                "did": "did:web:example.com"
+              }
+            ],
+            "updated_at": "2026-12-16T09:30:00Z",
+            "did_binding": {
+              "did": "did:web:example.com",
+              "payload": {
+                "agent_id": "agentlink://example.com/alice",
+                "epoch": 1,
+                "signing_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU=",
+                "did": "did:web:example.com"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "value": "G0yXHOm1EELpBTCc22NGYEHWXz8n5+rudyq/Ymv0W6ubr8gDkmv2U35zJKuXS08qieXnn2J8S7BJKHQ8PdAQDA=="
+              }
+            },
+            "signature": {
+              "key_id": "al-key-8a47cf56c4b420a7",
+              "algorithm": "Ed25519",
+              "value": "CXlcB1oXn3EtJn5pXUhWbWw3laoABdWsjG1l5G/IdPkYwHIO62CzJw6QqMXMU19cI+Nqa43ahrXv9Xo27+k3Aw=="
+            }
+          }
+        ],
+        "proofs": [
+          {
+            "protocol": "agentlink",
+            "doc_type": "migration",
+            "version": 1,
+            "agent_id": "agentlink://example.com/alice",
+            "from_epoch": 0,
+            "to_epoch": 1,
+            "reason": "host-migration",
+            "prev_doc_hash": "sha256:a137b8762b6a590e7ad354578e3dfda409ad7ec0678ae3c273d102b16a39b744",
+            "next_doc_hash": "sha256:8f454ea555adcac0901413ec3520935deca99554d77b8e5aa3bb7bb863a492ab",
+            "next_doc": {
+              "protocol": "agentlink",
+              "doc_type": "identity",
+              "version": 1,
+              "agent_id": "agentlink://example.com/alice",
+              "epoch": 1,
+              "keys": {
+                "signing": {
+                  "kid": "al-key-8a47cf56c4b420a7",
+                  "algorithm": "Ed25519",
+                  "public_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU="
+                },
+                "encryption": {
+                  "kid": "al-key-8a47cf56c4b420a7",
+                  "algorithm": "X25519",
+                  "public_key": "uWMqP+TaBTALYOxt+xbMRIfUIovKWa1A1lMTfQj5qGU="
+                }
+              },
+              "bindings": [
+                {
+                  "transport": "aweb",
+                  "address": "example.com/alice",
+                  "host_id": "ws-new",
+                  "did": "did:web:example.com"
+                }
+              ],
+              "updated_at": "2026-12-16T09:30:00Z",
+              "did_binding": {
+                "did": "did:web:example.com",
+                "payload": {
+                  "agent_id": "agentlink://example.com/alice",
+                  "epoch": 1,
+                  "signing_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU=",
+                  "did": "did:web:example.com"
+                },
+                "signature": {
+                  "algorithm": "Ed25519",
+                  "value": "G0yXHOm1EELpBTCc22NGYEHWXz8n5+rudyq/Ymv0W6ubr8gDkmv2U35zJKuXS08qieXnn2J8S7BJKHQ8PdAQDA=="
+                }
+              },
+              "signature": {
+                "key_id": "al-key-8a47cf56c4b420a7",
+                "algorithm": "Ed25519",
+                "value": "CXlcB1oXn3EtJn5pXUhWbWw3laoABdWsjG1l5G/IdPkYwHIO62CzJw6QqMXMU19cI+Nqa43ahrXv9Xo27+k3Aw=="
+              }
+            },
+            "old_authorization": {
+              "key_id": "al-key-13cd1814d0ae882d",
+              "algorithm": "Ed25519",
+              "value": "3/TjpgrCCOrCUiS380+r4YPpR6yha+pwn6I4D2lWuexMP2DEZaa0A6vQBUZWvKF7XFWzv7txpdx10HFz1szvBg=="
+            },
+            "new_authorization": {
+              "key_id": "al-key-8a47cf56c4b420a7",
+              "algorithm": "Ed25519",
+              "value": "UM3wqoXmeWTyP3DGtSpcgI/4DzYwbHBi4pvNwNMkUnWeQqNtA1bvC1cv7KQ5OJTq2fthyD9f3zZ010LEjenLDQ=="
+            },
+            "effective_at": "2026-12-16T09:30:00Z"
+          }
+        ]
+      },
+      {
+        "agent_id": "agentlink://partner.org/bob",
+        "docs": [
+          {
+            "protocol": "agentlink",
+            "doc_type": "identity",
+            "version": 1,
+            "agent_id": "agentlink://partner.org/bob",
+            "epoch": 0,
+            "keys": {
+              "signing": {
+                "kid": "al-key-b5a51c0837ccc45f",
+                "algorithm": "Ed25519",
+                "public_key": "5RRaN9mE0kTOEeaTiMs23tyCjBonfKNH1Q9QdqYJWeg="
+              },
+              "encryption": {
+                "kid": "al-key-b5a51c0837ccc45f",
+                "algorithm": "X25519",
+                "public_key": "aWAa/XegT2zb1805VjY3byJ9KU0bh6vVGPlC2/W5Fgc="
+              }
+            },
+            "bindings": [
+              {
+                "transport": "aweb",
+                "address": "partner.org/bob",
+                "did": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn"
+              }
+            ],
+            "updated_at": "2026-12-16T09:00:00Z",
+            "did_binding": {
+              "did": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn",
+              "payload": {
+                "agent_id": "agentlink://partner.org/bob",
+                "epoch": 0,
+                "signing_key": "5RRaN9mE0kTOEeaTiMs23tyCjBonfKNH1Q9QdqYJWeg=",
+                "did": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "value": "85E8KnG7kKGxYLQcIQGQfEB/V6beAZymfmM/i/y1WzJizmq7uzaBmZel0bx4lc7oZOrRmlHnb45I8DsVwmuWAA=="
+              }
+            },
+            "signature": {
+              "key_id": "al-key-b5a51c0837ccc45f",
+              "algorithm": "Ed25519",
+              "value": "YiBo/dI0NFRgDM7LctN6ksAxqhRPK7rJeU74skp/sc6A79hw864+uUXZmQKW0lb5+timb1aoxFsDuOVI2dm5Bg=="
+            }
+          }
+        ],
+        "proofs": []
+      }
+    ],
+    "messages": [
+      {
+        "envelope": {
+          "protocol": "agentlink",
+          "protocol_version": "1.0.0",
+          "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+          "idempotency_key": "bundle-fixed-key",
+          "conversation_id": "0199a1b0-0000-7000-8000-000000000001",
+          "sender": "agentlink://example.com/alice",
+          "recipients": [
+            "agentlink://partner.org/bob"
+          ],
+          "created_at": "2026-12-16T10:00:00Z",
+          "payload": {
+            "kind": "text",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "bundle evidence 证据"
+              }
+            ]
+          },
+          "signature": {
+            "signed_payload": "{\"conversation_id\":\"0199a1b0-0000-7000-8000-000000000001\",\"created_at\":\"2026-12-16T10:00:00Z\",\"idempotency_key\":\"bundle-fixed-key\",\"message_id\":\"0199a1b2-c3d4-7e5f-8a90-112233445566\",\"payload\":{\"kind\":\"text\",\"parts\":[{\"kind\":\"text\",\"text\":\"bundle evidence 证据\"}]},\"protocol\":\"agentlink\",\"protocol_version\":\"1.0.0\",\"recipients\":[\"agentlink://partner.org/bob\"],\"sender\":\"agentlink://example.com/alice\"}",
+            "value": "q8Fdnq3/uFKIvFv9xVy3D6pA1wxzG4hlUloX4U5ytUvv9xmIf+ndTi1QugDlbrnG3C3YNRNli7eN0UjQB3QoDQ==",
+            "key_id": "al-key-8a47cf56c4b420a7",
+            "algorithm": "Ed25519"
+          }
+        },
+        "receipts": [
+          {
+            "protocol": "agentlink",
+            "protocol_version": "1.0.0",
+            "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+            "state": "delivered",
+            "actor": "agentlink://example.com/alice",
+            "occurred_at": "2026-12-16T10:00:01Z",
+            "detail": "ok",
+            "signature": {
+              "signed_payload": "{\"actor\":\"agentlink://example.com/alice\",\"detail\":\"ok\",\"message_id\":\"0199a1b2-c3d4-7e5f-8a90-112233445566\",\"occurred_at\":\"2026-12-16T10:00:01Z\",\"protocol\":\"agentlink\",\"protocol_version\":\"1.0.0\",\"state\":\"delivered\"}",
+              "value": "tmM1Y20qcTZhrnF80RwG1HS9JecxQ7BiKfaVACWI0v5+sHpI9eb9ye9NpPuXtHs/4THsD1mYzIlLjNiIG65lCQ==",
+              "key_id": "al-key-8a47cf56c4b420a7",
+              "algorithm": "Ed25519"
+            }
+          },
+          {
+            "protocol": "agentlink",
+            "protocol_version": "1.0.0",
+            "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+            "state": "accepted",
+            "actor": "server",
+            "occurred_at": "2026-12-16T10:00:02Z",
+            "detail": null
+          }
+        ]
+      }
+    ],
+    "expected_dids": {
+      "agentlink://example.com/alice": "did:web:example.com",
+      "agentlink://partner.org/bob": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn"
+    },
+    "require_did_binding": true,
+    "require_did_host_match": true,
+    "created_at": "2026-12-16T10:00:00Z"
+  },
+  "bundle": {
+    "protocol": "agentlink",
+    "bundle_type": "verification",
+    "version": 1,
+    "created_at": "2026-12-16T10:00:00Z",
+    "exporter": {
+      "agent_id": "agentlink://example.com/alice",
+      "epoch": 1,
+      "key_id": "al-key-8a47cf56c4b420a7"
+    },
+    "verification_policy": {
+      "require_did_binding": true,
+      "expected_dids": {
+        "agentlink://example.com/alice": "did:web:example.com",
+        "agentlink://partner.org/bob": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn"
+      },
+      "require_did_host_match": true
+    },
+    "identities": [
+      {
+        "agent_id": "agentlink://example.com/alice",
+        "docs": [
+          {
+            "protocol": "agentlink",
+            "doc_type": "identity",
+            "version": 1,
+            "agent_id": "agentlink://example.com/alice",
+            "epoch": 0,
+            "keys": {
+              "signing": {
+                "kid": "al-key-13cd1814d0ae882d",
+                "algorithm": "Ed25519",
+                "public_key": "4bcav9MjKAQmHkI/NlVva0GFvtQf39ANdpzhWjlPQ84="
+              },
+              "encryption": {
+                "kid": "al-key-13cd1814d0ae882d",
+                "algorithm": "X25519",
+                "public_key": "yR7dA5RfXUggcambzw1JIrJic9rKs4OHqfz0FRxtET0="
+              }
+            },
+            "bindings": [
+              {
+                "transport": "aweb",
+                "address": "example.com/alice",
+                "host_id": "ws-old",
+                "did": "did:web:example.com"
+              }
+            ],
+            "updated_at": "2026-12-16T09:00:00Z",
+            "did_binding": {
+              "did": "did:web:example.com",
+              "payload": {
+                "agent_id": "agentlink://example.com/alice",
+                "epoch": 0,
+                "signing_key": "4bcav9MjKAQmHkI/NlVva0GFvtQf39ANdpzhWjlPQ84=",
+                "did": "did:web:example.com"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "value": "ANGBNtnweMUOPbVY9unOZg7rcKEaN6XW96Ea56Bsd88Rhw7+k4nf3TT4KHSu/fq8BhD2xg89aLBcpNpXCifAAg=="
+              }
+            },
+            "signature": {
+              "key_id": "al-key-13cd1814d0ae882d",
+              "algorithm": "Ed25519",
+              "value": "78z54O2fmpK6qeF/odBCojT79vVOX1Sy87kOdf1nbWuOe1Fji73Xk7vwtVjXZ0NxB5Lpo5kEnt5pc/TZb9JxDg=="
+            }
+          },
+          {
+            "protocol": "agentlink",
+            "doc_type": "identity",
+            "version": 1,
+            "agent_id": "agentlink://example.com/alice",
+            "epoch": 1,
+            "keys": {
+              "signing": {
+                "kid": "al-key-8a47cf56c4b420a7",
+                "algorithm": "Ed25519",
+                "public_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU="
+              },
+              "encryption": {
+                "kid": "al-key-8a47cf56c4b420a7",
+                "algorithm": "X25519",
+                "public_key": "uWMqP+TaBTALYOxt+xbMRIfUIovKWa1A1lMTfQj5qGU="
+              }
+            },
+            "bindings": [
+              {
+                "transport": "aweb",
+                "address": "example.com/alice",
+                "host_id": "ws-new",
+                "did": "did:web:example.com"
+              }
+            ],
+            "updated_at": "2026-12-16T09:30:00Z",
+            "did_binding": {
+              "did": "did:web:example.com",
+              "payload": {
+                "agent_id": "agentlink://example.com/alice",
+                "epoch": 1,
+                "signing_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU=",
+                "did": "did:web:example.com"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "value": "G0yXHOm1EELpBTCc22NGYEHWXz8n5+rudyq/Ymv0W6ubr8gDkmv2U35zJKuXS08qieXnn2J8S7BJKHQ8PdAQDA=="
+              }
+            },
+            "signature": {
+              "key_id": "al-key-8a47cf56c4b420a7",
+              "algorithm": "Ed25519",
+              "value": "CXlcB1oXn3EtJn5pXUhWbWw3laoABdWsjG1l5G/IdPkYwHIO62CzJw6QqMXMU19cI+Nqa43ahrXv9Xo27+k3Aw=="
+            }
+          }
+        ],
+        "proofs": [
+          {
+            "protocol": "agentlink",
+            "doc_type": "migration",
+            "version": 1,
+            "agent_id": "agentlink://example.com/alice",
+            "from_epoch": 0,
+            "to_epoch": 1,
+            "reason": "host-migration",
+            "prev_doc_hash": "sha256:a137b8762b6a590e7ad354578e3dfda409ad7ec0678ae3c273d102b16a39b744",
+            "next_doc_hash": "sha256:8f454ea555adcac0901413ec3520935deca99554d77b8e5aa3bb7bb863a492ab",
+            "next_doc": {
+              "protocol": "agentlink",
+              "doc_type": "identity",
+              "version": 1,
+              "agent_id": "agentlink://example.com/alice",
+              "epoch": 1,
+              "keys": {
+                "signing": {
+                  "kid": "al-key-8a47cf56c4b420a7",
+                  "algorithm": "Ed25519",
+                  "public_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU="
+                },
+                "encryption": {
+                  "kid": "al-key-8a47cf56c4b420a7",
+                  "algorithm": "X25519",
+                  "public_key": "uWMqP+TaBTALYOxt+xbMRIfUIovKWa1A1lMTfQj5qGU="
+                }
+              },
+              "bindings": [
+                {
+                  "transport": "aweb",
+                  "address": "example.com/alice",
+                  "host_id": "ws-new",
+                  "did": "did:web:example.com"
+                }
+              ],
+              "updated_at": "2026-12-16T09:30:00Z",
+              "did_binding": {
+                "did": "did:web:example.com",
+                "payload": {
+                  "agent_id": "agentlink://example.com/alice",
+                  "epoch": 1,
+                  "signing_key": "My6+jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU=",
+                  "did": "did:web:example.com"
+                },
+                "signature": {
+                  "algorithm": "Ed25519",
+                  "value": "G0yXHOm1EELpBTCc22NGYEHWXz8n5+rudyq/Ymv0W6ubr8gDkmv2U35zJKuXS08qieXnn2J8S7BJKHQ8PdAQDA=="
+                }
+              },
+              "signature": {
+                "key_id": "al-key-8a47cf56c4b420a7",
+                "algorithm": "Ed25519",
+                "value": "CXlcB1oXn3EtJn5pXUhWbWw3laoABdWsjG1l5G/IdPkYwHIO62CzJw6QqMXMU19cI+Nqa43ahrXv9Xo27+k3Aw=="
+              }
+            },
+            "old_authorization": {
+              "key_id": "al-key-13cd1814d0ae882d",
+              "algorithm": "Ed25519",
+              "value": "3/TjpgrCCOrCUiS380+r4YPpR6yha+pwn6I4D2lWuexMP2DEZaa0A6vQBUZWvKF7XFWzv7txpdx10HFz1szvBg=="
+            },
+            "new_authorization": {
+              "key_id": "al-key-8a47cf56c4b420a7",
+              "algorithm": "Ed25519",
+              "value": "UM3wqoXmeWTyP3DGtSpcgI/4DzYwbHBi4pvNwNMkUnWeQqNtA1bvC1cv7KQ5OJTq2fthyD9f3zZ010LEjenLDQ=="
+            },
+            "effective_at": "2026-12-16T09:30:00Z"
+          }
+        ]
+      },
+      {
+        "agent_id": "agentlink://partner.org/bob",
+        "docs": [
+          {
+            "protocol": "agentlink",
+            "doc_type": "identity",
+            "version": 1,
+            "agent_id": "agentlink://partner.org/bob",
+            "epoch": 0,
+            "keys": {
+              "signing": {
+                "kid": "al-key-b5a51c0837ccc45f",
+                "algorithm": "Ed25519",
+                "public_key": "5RRaN9mE0kTOEeaTiMs23tyCjBonfKNH1Q9QdqYJWeg="
+              },
+              "encryption": {
+                "kid": "al-key-b5a51c0837ccc45f",
+                "algorithm": "X25519",
+                "public_key": "aWAa/XegT2zb1805VjY3byJ9KU0bh6vVGPlC2/W5Fgc="
+              }
+            },
+            "bindings": [
+              {
+                "transport": "aweb",
+                "address": "partner.org/bob",
+                "did": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn"
+              }
+            ],
+            "updated_at": "2026-12-16T09:00:00Z",
+            "did_binding": {
+              "did": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn",
+              "payload": {
+                "agent_id": "agentlink://partner.org/bob",
+                "epoch": 0,
+                "signing_key": "5RRaN9mE0kTOEeaTiMs23tyCjBonfKNH1Q9QdqYJWeg=",
+                "did": "did:key:z6MkgAnvkP45uNxwCKeNdt6wrYkEjpYX4f7Nrd8MQqFL8Fbn"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "value": "85E8KnG7kKGxYLQcIQGQfEB/V6beAZymfmM/i/y1WzJizmq7uzaBmZel0bx4lc7oZOrRmlHnb45I8DsVwmuWAA=="
+              }
+            },
+            "signature": {
+              "key_id": "al-key-b5a51c0837ccc45f",
+              "algorithm": "Ed25519",
+              "value": "YiBo/dI0NFRgDM7LctN6ksAxqhRPK7rJeU74skp/sc6A79hw864+uUXZmQKW0lb5+timb1aoxFsDuOVI2dm5Bg=="
+            }
+          }
+        ],
+        "proofs": []
+      }
+    ],
+    "did_documents": [
+      {
+        "did": "did:web:example.com",
+        "url": "https://example.com/.well-known/did.json",
+        "retrieved_at": "2026-12-16T10:00:00Z",
+        "sha256": "sha256:7a559a27919ff9e614dfe24d8e8cd770eda7a453f78b9de2ee3a4cc5fda57e93",
+        "document": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1"
+          ],
+          "id": "did:web:example.com",
+          "verificationMethod": [
+            {
+              "id": "did:web:example.com#key-1",
+              "type": "Multikey",
+              "controller": "did:web:example.com",
+              "publicKeyMultibase": "z6MkwJFpvJVFe15ygGgYLTYuiPwfhkkDRkMG4eKQFT8g65yE"
+            }
+          ],
+          "assertionMethod": [
+            "did:web:example.com#key-1"
+          ]
+        }
+      }
+    ],
+    "messages": [
+      {
+        "envelope": {
+          "protocol": "agentlink",
+          "protocol_version": "1.0.0",
+          "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+          "idempotency_key": "bundle-fixed-key",
+          "conversation_id": "0199a1b0-0000-7000-8000-000000000001",
+          "sender": "agentlink://example.com/alice",
+          "recipients": [
+            "agentlink://partner.org/bob"
+          ],
+          "created_at": "2026-12-16T10:00:00Z",
+          "payload": {
+            "kind": "text",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "bundle evidence 证据"
+              }
+            ]
+          },
+          "signature": {
+            "signed_payload": "{\"conversation_id\":\"0199a1b0-0000-7000-8000-000000000001\",\"created_at\":\"2026-12-16T10:00:00Z\",\"idempotency_key\":\"bundle-fixed-key\",\"message_id\":\"0199a1b2-c3d4-7e5f-8a90-112233445566\",\"payload\":{\"kind\":\"text\",\"parts\":[{\"kind\":\"text\",\"text\":\"bundle evidence 证据\"}]},\"protocol\":\"agentlink\",\"protocol_version\":\"1.0.0\",\"recipients\":[\"agentlink://partner.org/bob\"],\"sender\":\"agentlink://example.com/alice\"}",
+            "value": "q8Fdnq3/uFKIvFv9xVy3D6pA1wxzG4hlUloX4U5ytUvv9xmIf+ndTi1QugDlbrnG3C3YNRNli7eN0UjQB3QoDQ==",
+            "key_id": "al-key-8a47cf56c4b420a7",
+            "algorithm": "Ed25519"
+          }
+        },
+        "receipts": [
+          {
+            "protocol": "agentlink",
+            "protocol_version": "1.0.0",
+            "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+            "state": "delivered",
+            "actor": "agentlink://example.com/alice",
+            "occurred_at": "2026-12-16T10:00:01Z",
+            "detail": "ok",
+            "signature": {
+              "signed_payload": "{\"actor\":\"agentlink://example.com/alice\",\"detail\":\"ok\",\"message_id\":\"0199a1b2-c3d4-7e5f-8a90-112233445566\",\"occurred_at\":\"2026-12-16T10:00:01Z\",\"protocol\":\"agentlink\",\"protocol_version\":\"1.0.0\",\"state\":\"delivered\"}",
+              "value": "tmM1Y20qcTZhrnF80RwG1HS9JecxQ7BiKfaVACWI0v5+sHpI9eb9ye9NpPuXtHs/4THsD1mYzIlLjNiIG65lCQ==",
+              "key_id": "al-key-8a47cf56c4b420a7",
+              "algorithm": "Ed25519"
+            }
+          },
+          {
+            "protocol": "agentlink",
+            "protocol_version": "1.0.0",
+            "message_id": "0199a1b2-c3d4-7e5f-8a90-112233445566",
+            "state": "accepted",
+            "actor": "server",
+            "occurred_at": "2026-12-16T10:00:02Z",
+            "detail": null
+          }
+        ]
+      }
+    ],
+    "manifest": {
+      "payload": {
+        "bundle_type": "verification",
+        "version": 1,
+        "created_at": "2026-12-16T10:00:00Z",
+        "exporter_agent_id": "agentlink://example.com/alice",
+        "content_digest": "sha256:dab7b849162cc5a295d50d32304a14bb4c8cb78f44d82a209277535d9a176799"
+      },
+      "signature": {
+        "signed_payload": "{\"bundle_type\":\"verification\",\"content_digest\":\"sha256:dab7b849162cc5a295d50d32304a14bb4c8cb78f44d82a209277535d9a176799\",\"created_at\":\"2026-12-16T10:00:00Z\",\"exporter_agent_id\":\"agentlink://example.com/alice\",\"version\":1}",
+        "value": "9p7GLImG2lbW5qugPH4LGTqyfIqPYaGUJ1sESLxkzrPZl++J8FIIwtTl2l4dZC5ezOCLLfCfs/riP+VzdXs8Cw==",
+        "key_id": "al-key-8a47cf56c4b420a7",
+        "algorithm": "Ed25519"
+      }
+    }
+  }
+}

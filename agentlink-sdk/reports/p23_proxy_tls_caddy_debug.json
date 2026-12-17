@@ -1,0 +1,32 @@
+{
+  "schema": "agentlink-p23-proxy-tls-v1",
+  "generated_at": "2026-12-17T12:43:06+0800",
+  "conditions": {
+    "certificates": "throwaway internal CA + localhost SAN; no public CA",
+    "network": "loopback + local Docker random host ports",
+    "production_ports": "not used"
+  },
+  "results": [
+    {
+      "proxy": "caddy",
+      "image": "caddy:2-alpine",
+      "upstream": "host.docker.internal:59768",
+      "host_port": 59769,
+      "health_status": 200,
+      "health_body": {
+        "ok": true,
+        "service": "agentlink-gateway"
+      },
+      "certificate": {
+        "subject": "CN=localhost,O=AgentLink Local Test,C=CN",
+        "issuer": "CN=AgentLink Local Test CA,O=AgentLink Local Test,C=CN",
+        "not_valid_after": "2026-12-19T04:43:05+00:00"
+      },
+      "sse_message_id": "01a2824f-9fbb-7ad3-933b-20bd79b140dd",
+      "sse_delivered": true,
+      "sse_errors": [],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
